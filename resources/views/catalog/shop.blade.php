@@ -26,26 +26,6 @@
         </div>
     @endif
 
-    @if (!empty($demos))
-        <h2 class="h-2 shop-h">{{ __('Try a game') }}</h2>
-        <p class="muted shop-note">{{ __('Sample games by independent open source authors, shown while the Holomoc collection is being prepared. They are not made by Holomoc.') }}</p>
-        <div class="grid g3">
-            @foreach ($demos as $g)
-                <article class="card shop-c rv">
-                    <div class="shop-img"><img src="{{ asset('revamp/games/' . $g['image']) }}" alt="" loading="lazy" width="640" height="480"></div>
-                    <h3 class="notranslate" translate="no">{{ $g['name'] }}</h3>
-                    <p>{{ __($g['text']) }}</p>
-                    <p class="shop-by">{{ __('By') }} <a href="{{ $g['source'] }}" target="_blank" rel="noopener" class="notranslate" translate="no">{{ $g['author'] }}</a>, {{ $g['license'] }}</p>
-                    <button type="button" class="btn btn-p btn-s" data-play="{{ $g['url'] }}" data-name="{{ $g['name'] }}">{{ __('Play') }} {{ Icon::svg('play', 16) }}</button>
-                </article>
-            @endforeach
-        </div>
-        <dialog class="play" data-player aria-label="{{ __('Game') }}">
-            <div class="play-h"><b></b><button type="button" class="iconbtn" data-player-close aria-label="{{ __('Close') }}">{{ Icon::svg('x', 18) }}</button></div>
-            <div class="play-f"></div>
-        </dialog>
-    @endif
-
     @if (!$items->count() && !empty($kinds))
         <div class="grid g3">
             @foreach ($kinds as [$kicon, $name, $text])
@@ -61,26 +41,3 @@
     @endif
 </div>
 @endsection
-
-@if (!empty($demos))
-@pushOnce('data', 'player-js')
-<script>
-(function () {
-    var box = document.querySelector('[data-player]'); if (!box || !box.showModal) return;
-    var stage = box.querySelector('.play-f');
-    document.querySelectorAll('[data-play]').forEach(function (b) {
-        b.addEventListener('click', function () {
-            var f = document.createElement('iframe');
-            f.src = b.dataset.play; f.title = b.dataset.name; f.allow = 'fullscreen';
-            f.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-pointer-lock');
-            box.querySelector('b').textContent = b.dataset.name;
-            stage.replaceChildren(f); box.showModal(); f.focus();
-        });
-    });
-    box.querySelector('[data-player-close]').addEventListener('click', function () { box.close(); });
-    box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
-    box.addEventListener('close', function () { stage.replaceChildren(); });
-})();
-</script>
-@endPushOnce
-@endif

@@ -11,15 +11,16 @@ class Shop
     {
         return [
             'items' => $items, 'icon' => 'gamepad', 'title' => __('Games'), 'eyebrow' => __('Games'),
-            'heading' => __('Games for events and spaces.'),
-            'lede' => __('Interactive games for activations, family areas and public spaces, on screens, walls and floors.'),
-            // Stand ins with open licences. Remove once Holomoc's own games are entered in the admin.
-            'demos' => [
-                ['name' => 'HexGL', 'image' => 'hexgl.jpg', 'text' => 'Race a futuristic ship around a 3D track. Best on a computer.', 'author' => 'BKcore', 'license' => 'MIT', 'source' => 'https://github.com/BKcore/HexGL', 'url' => 'https://hexgl.bkcore.com/play/'],
-                ['name' => 'Astray', 'image' => 'astray.jpg', 'text' => 'Roll a ball through a 3D maze with the arrow keys.', 'author' => 'Rye Terrell', 'license' => 'Unlicense', 'source' => 'https://github.com/wwwtyro/Astray', 'url' => 'https://wwwtyro.github.io/Astray/'],
-                ['name' => 'Tower Game', 'image' => 'tower.jpg', 'text' => 'Stack the floors as high as you can.', 'author' => 'iamkun', 'license' => 'MIT', 'source' => 'https://github.com/iamkun/tower_game', 'url' => 'https://iamkun.github.io/tower_game/'],
+            'heading' => __('Game content for interactive projection.'),
+            'lede' => __('A range of game formats to fill interactive floors, walls and tables, ready made or designed around your brand.'),
+            'kinds' => [
+                ['projector', 'Floor games', 'Players step, jump and kick on projected scenes that react under their feet.'],
+                ['touch', 'Wall games', 'Touch or throw at a projected wall to hit targets and score points.'],
+                ['monitor', 'Table games', 'Projected tabletop play that reacts to hands and objects.'],
+                ['film', 'Drawing and colouring games', 'Visitors draw or colour, then watch their work come alive on the projection.'],
+                ['wifi', 'Motion and sport games', 'Body movement controls the game, for active play and friendly competition.'],
+                ['gamepad', 'Custom activation games', 'Game play, visuals and rewards designed for your brand and event.'],
             ],
-            'kinds' => [],
         ];
     }
 
@@ -29,7 +30,6 @@ class Shop
             'items' => $items, 'icon' => 'monitor', 'title' => __('Equipment'), 'eyebrow' => __('Equipment'),
             'heading' => __('Hardware we supply.'),
             'lede' => __('Projectors, sensors, screens and the other devices that make an installation work.'),
-            'demos' => [],
             'kinds' => [
                 ['projector', 'Projectors', 'For walls, floors, domes and objects, chosen for the throw distance and the light in the room.'],
                 ['wifi', 'Sensors and cameras', 'Motion, touch and depth sensing for interactive surfaces and games.'],
@@ -47,7 +47,6 @@ class Shop
             'items' => $items, 'icon' => 'cube', 'title' => __('Digital Products'), 'eyebrow' => __('Digital Products'),
             'heading' => __('3D assets and digital content.'),
             'lede' => __('Ready and custom made 3D material for visualisation, games and immersive installations.'),
-            'demos' => [],
             'kinds' => [
                 ['cube', '3D models', 'Objects, characters and environments for real time use or rendering.'],
                 ['film', 'Animation and motion graphics', 'Moving content for screens, projection and presentations.'],

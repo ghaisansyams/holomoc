@@ -10,9 +10,9 @@ class ShopPagesTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_games_page_lists_credited_sample_games(): void
+    public function test_games_page_lists_game_formats(): void
     {
-        $this->get('/games')->assertOk()->assertSee('BKcore')->assertSee('not made by Holomoc');
+        $this->get('/games')->assertOk()->assertSee('Floor games')->assertDontSee('data-play', false);
     }
 
     public function test_equipment_page_renders_in_the_new_design(): void
