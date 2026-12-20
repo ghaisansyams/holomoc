@@ -127,6 +127,18 @@ class CmsTest extends TestCase
         $this->get('/display/signage/kiosk')->assertOk()->assertSee('Custom story headline');
     }
 
+    public function test_a_youtube_link_is_embedded_in_the_product_description(): void
+    {
+        $p = $this->product();
+        $this->actingAs($this->admin());
+        $blocks = Microsite::forProduct($p, true)['blocks'];
+        $blocks[1]['video_url'] = 'https://www.youtube.com/shorts/dQw4w9WgXcQ';
+        $this->postJson("/admin/product/{$p->id}/microsite/save", ['data' => ['blocks' => $blocks]])->assertOk();
+        $this->postJson("/admin/product/{$p->id}/microsite/publish")->assertOk();
+        auth()->logout();
+        $this->get('/display/signage/kiosk')->assertOk()->assertSee('https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=0', false);
+    }
+
     public function test_disabled_blocks_and_block_order_are_respected(): void
     {
         $p = $this->product();

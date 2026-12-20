@@ -38,7 +38,7 @@ class EquipmentController extends Controller
             ]);
         }
 
-        return view('equipments');
+        return app(CatalogController::class)->shop(\App\Support\Shop::equipment(\App\Models\Equipment::with('images')->where('status', 1)->latest()->get()));
     }
 
     public function equipmentDetail($slug)

@@ -42,7 +42,7 @@ class DigitalProductController extends Controller
             ]);
         }
 
-        return view('digital-products');
+        return app(CatalogController::class)->shop(\App\Support\Shop::digital(\App\Models\DigitalProduct::with('images')->where('status', 1)->latest()->get()));
     }
 
     public function digitalProductDetail($slug)

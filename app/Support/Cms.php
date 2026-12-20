@@ -196,7 +196,7 @@ class Cms
     {
         $url = trim((string) $url);
         if ($url === '') return null;
-        if (preg_match('#(?:youtube\.com/watch\?v=|youtu\.be/|youtube\.com/embed/)([A-Za-z0-9_-]{11})#', $url, $m)) return ['kind' => 'iframe', 'src' => 'https://www.youtube-nocookie.com/embed/' . $m[1] . '?autoplay=1&rel=0'];
+        if (preg_match('#(?:youtube\.com/(?:watch\?(?:[^\#]*&)?v=|embed/|shorts/|live/)|youtu\.be/)([A-Za-z0-9_-]{11})#', $url, $m)) return ['kind' => 'iframe', 'src' => 'https://www.youtube-nocookie.com/embed/' . $m[1] . '?autoplay=1&rel=0'];
         if (preg_match('#vimeo\.com/(?:video/)?(\d+)#', $url, $m)) return ['kind' => 'iframe', 'src' => 'https://player.vimeo.com/video/' . $m[1] . '?autoplay=1'];
         if (preg_match('#\.(mp4|webm)(\?.*)?$#i', $url) || !preg_match('#^https?://#', $url)) return ['kind' => 'file', 'src' => self::img($url)];
         return null;

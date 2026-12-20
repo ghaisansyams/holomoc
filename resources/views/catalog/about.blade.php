@@ -2,7 +2,6 @@
 @php
     use App\Support\Cms; use App\Support\CmsDefaults; use App\Support\Icon;
     $sample = CmsDefaults::about();
-    $isLorem = fn ($t) => str_starts_with(trim((string) $t), 'Lorem ipsum');
 @endphp
 @section('title', __('About Us'))
 @section('description', $page['lede'])
@@ -76,8 +75,7 @@
                         <div class="jn-line" aria-hidden="true"><i></i></div>
                         <b class="jn-year">{{ $s['year'] }}</b>
                         <h3>{{ $s['title'] }}</h3>
-                        <p @if ($isLorem($s['text'])) class="notranslate" translate="no" @endif>{{ $s['text'] }}</p>
-                        @if ($isLorem($s['text']))<span class="au-draft">{{ __('Sample text') }}</span>@endif
+                        <p>{{ $s['text'] }}</p>
                     </li>
                 @endforeach
             </ol>
@@ -148,7 +146,7 @@
                     <li class="cr-item">
                         <figure>
                             <div class="cr-photo"><img src="{{ Cms::img($it['image'], asset('revamp/hero/hero-showroom.jpg')) }}" alt="{{ $it['title'] }}" width="960" height="640" loading="lazy" draggable="false"></div>
-                            <figcaption><h3>{{ $it['title'] }}</h3><p @if ($isLorem($it['text'])) class="notranslate" translate="no" @endif>{{ $it['text'] }}</p></figcaption>
+                            <figcaption><h3>{{ $it['title'] }}</h3><p>{{ $it['text'] }}</p></figcaption>
                         </figure>
                     </li>
                 @endforeach

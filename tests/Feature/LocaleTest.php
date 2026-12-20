@@ -142,13 +142,13 @@ class LocaleTest extends TestCase
         $this->actingAs($this->admin());
 
         $id = Microsite::forProduct($p, true, 'id')['blocks'];
-        $this->assertSame('Konsep & Alur Kerja', $id[1]['nav_label']);
+        $this->assertSame('Deskripsi Produk', $id[1]['nav_label']);
         $id[1]['title'] = 'Cara kerja versi Indonesia';
         $this->postJson("/admin/product/{$p->id}/microsite/save?lang=id", ['data' => ['blocks' => $id]])->assertOk();
         $this->postJson("/admin/product/{$p->id}/microsite/publish?lang=id")->assertOk();
 
         auth()->logout();
-        $this->get('/display/signage/kiosk')->assertOk()->assertDontSee('Cara kerja versi Indonesia')->assertSee('Concept &amp; Workflow', false);
+        $this->get('/display/signage/kiosk')->assertOk()->assertDontSee('Cara kerja versi Indonesia')->assertSee('Product Description');
         $this->get('/lang/id');
         $this->get('/display/signage/kiosk')->assertOk()->assertSee('Cara kerja versi Indonesia');
     }
@@ -158,7 +158,7 @@ class LocaleTest extends TestCase
         $p = $this->product();
         $this->get('/lang/id');
         $this->get('/display/signage/kiosk')->assertOk()
-            ->assertSee('Konsep &amp; Alur Kerja', false)->assertSee('Harga &amp; Kerja Sama', false)->assertSee('Kebutuhan Proyek');
+            ->assertSee('Deskripsi Produk')->assertSee('Fitur &amp; Keunggulan', false)->assertSee('Susunan Produk');
     }
 
     public function test_admin_screens_render_in_both_languages(): void

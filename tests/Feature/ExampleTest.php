@@ -12,7 +12,7 @@ class ExampleTest extends TestCase
     /** A brand-new install has no sections, products, articles or settings and must still render. */
     public function test_public_pages_render_on_an_empty_database(): void
     {
-        foreach (['/', '/articles', '/inquiry', '/clients'] as $url) {
+        foreach (['/', '/articles', '/inquiry', '/clients', '/games', '/equipments', '/digital-products'] as $url) {
             $this->get($url)->assertOk();
         }
     }

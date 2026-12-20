@@ -1,4 +1,4 @@
-@php use App\Support\Art; use App\Support\Cms; use App\Support\Icon; use App\Support\Microsite; $kind = Art::kindFor($section->slug); $items = $b['items'] ?? []; @endphp
+@php use App\Support\Art; use App\Support\Cms; use App\Support\Icon; $kind = Art::kindFor($section->slug); $items = $b['items'] ?? []; @endphp
 @include('catalog.partials.blk-h', ['idx' => $idx, 'label' => $label, 'title' => $b['title'] ?? '', 'lede' => $b['lede'] ?? ''])
 <div class="uc-list">
     @foreach ($items as $i => $u)
@@ -8,7 +8,7 @@
                 @if (!empty($u['tag']))<span class="tag" style="justify-self:start">{{ $u['tag'] }}</span>@endif
                 <h3>{{ $u['title'] }}</h3>
                 @if (!empty($u['text']))<p class="uc-lede">{{ $u['text'] }}</p>@endif
-                <p class="uc-extra">{{ trim($u['extra'] ?? '') ?: Microsite::LOREM }}</p>
+                @if (trim($u['extra'] ?? '') !== '')<p class="uc-extra">{{ $u['extra'] }}</p>@endif
                 <a class="uc-go" href="{{ route('inquiry', ['product' => $product->slug]) }}">{{ __('Ask about this setup') }} {{ Icon::svg('arrow', 16) }}</a>
             </div>
             <figure class="uc-img"><img src="{{ Cms::img($u['image'] ?? '', Art::url($kind, $product->slug . '-use-' . $i, 'card')) }}" alt="" loading="lazy" width="800" height="520"></figure>

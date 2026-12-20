@@ -45,7 +45,7 @@ class GameController extends Controller
             ]);
         }
 
-        return view('games');
+        return app(CatalogController::class)->shop(\App\Support\Shop::games(\App\Models\Game::with('images')->where('status', 1)->latest()->get()));
     }
 
     public function gameDetail($slug)

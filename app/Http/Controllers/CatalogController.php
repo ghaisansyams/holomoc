@@ -152,6 +152,12 @@ class CatalogController extends Controller
         return view('catalog.all-products', compact('products', 'sections', 'categoryCount') + ['page' => Cms::doc('pages')]);
     }
 
+    /** Games, Equipment and Digital Products. Called by their own controllers, which keep the JSON and visibility rules. */
+    public function shop(array $page)
+    {
+        return view('catalog.shop', $page);
+    }
+
     public function articles(Request $request)
     {
         $this->guardArticles();

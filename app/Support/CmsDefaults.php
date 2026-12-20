@@ -84,7 +84,10 @@ class CmsDefaults
             ['type' => 'sections', 'label' => '', 'visible' => true, 'children' => []],
             ['type' => 'heading', 'label' => __('Company'), 'visible' => true, 'children' => []],
             ['type' => 'page', 'ref' => 'about', 'label' => __('About Us'), 'icon' => 'users', 'visible' => true, 'children' => []],
-            ['type' => 'page', 'ref' => 'articles', 'label' => __('Articles'), 'icon' => 'news', 'visible' => false, 'children' => []],
+            ['type' => 'page', 'ref' => 'articles', 'label' => __('Articles'), 'icon' => 'news', 'visible' => true, 'children' => []],
+            ['type' => 'page', 'ref' => 'digital-products', 'label' => __('Digital Products'), 'icon' => 'cube', 'visible' => true, 'children' => []],
+            ['type' => 'page', 'ref' => 'equipments', 'label' => __('Equipment'), 'icon' => 'monitor', 'visible' => true, 'children' => []],
+            ['type' => 'page', 'ref' => 'games', 'label' => __('Games'), 'icon' => 'gamepad', 'visible' => true, 'children' => []],
             ['type' => 'page', 'ref' => 'login', 'label' => __('Login'), 'icon' => 'login', 'visible' => true, 'children' => []],
         ]];
     }
@@ -97,7 +100,6 @@ class CmsDefaults
     {
         $year = (int) config('holomoc.founded');
         $cat = fn (string $icon, string $title, string $text) => ['icon' => $icon, 'title' => __($title), 'text' => __($text)];
-        $lorem = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.';
         $stop = fn (int $y, string $title, string $text) => ['year' => (string) $y, 'image' => "/revamp/journey/{$y}.jpg", 'title' => $title, 'text' => $text];
 
         return [
@@ -128,10 +130,10 @@ class CmsDefaults
             'journey_title' => __('Our Journey'),
             'journey' => [
                 $stop($year, __('Holomoc begins'), __('Holomoc is founded by Chandra Kirana as a creative technology company.')),
-                $stop($year + 4, __('Next chapter'), $lorem),
-                $stop($year + 8, __('Next chapter'), $lorem),
-                $stop($year + 12, __('Next chapter'), $lorem),
-                $stop($year + 16, __('Next chapter'), $lorem),
+                $stop($year + 4, __('Next chapter'), __('Milestones for this period will be added soon.')),
+                $stop($year + 8, __('Next chapter'), __('Milestones for this period will be added soon.')),
+                $stop($year + 12, __('Next chapter'), __('Milestones for this period will be added soon.')),
+                $stop($year + 16, __('Next chapter'), __('Milestones for this period will be added soon.')),
                 $stop($year + 20, __('A new vision and Hololabs'), __('Next year: a new vision for Holomoc, together with Hololabs.')),
             ],
             'vm_title' => __('Vision & Mission'),
@@ -142,7 +144,14 @@ class CmsDefaults
             'team_intro' => __('We are proud of the people behind Holomoc.'),
             'team' => array_map(fn ($n) => ['image' => '', 'name' => $n, 'quote' => __('Write a short motto here.')], ['Chandra Kirana', 'Azem', 'Aldefa Athallah', 'Nizam Malvino', 'Nadya', 'Pak Boy']),
             'future_title' => __('Our Future Initiatives'),
-            'future' => array_map(fn ($i) => ['image' => "/revamp/future/{$i}.jpg", 'title' => __('Initiative') . ' 0' . $i, 'text' => $lorem], range(1, 6)),
+            'future' => [
+                ['image' => '/revamp/future/1.jpg', 'title' => __('AI agents for daily work'), 'text' => __('Assistants that take over repetitive service, marketing, finance and administration tasks.')],
+                ['image' => '/revamp/future/2.jpg', 'title' => __('Immersive rooms'), 'text' => __('Projection and sound that let visitors walk inside a story.')],
+                ['image' => '/revamp/future/3.jpg', 'title' => __('Interactive play'), 'text' => __('Games driven by movement, for events, schools and public spaces.')],
+                ['image' => '/revamp/future/4.jpg', 'title' => __('Smart spaces'), 'text' => __('Lights, screens and devices connected and controlled together.')],
+                ['image' => '/revamp/future/5.jpg', 'title' => __('3D and holographic display'), 'text' => __('Products and ideas shown in depth without needing the physical object.')],
+                ['image' => '/revamp/future/6.jpg', 'title' => __('Sports simulation'), 'text' => __('Golf, racing and padel experiences that fit indoors.')],
+            ],
         ];
     }
 

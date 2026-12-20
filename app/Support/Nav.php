@@ -10,7 +10,7 @@ use Illuminate\Support\Collection;
 /** Turns the CMS navigation document into render-ready nodes for the left sidebar. */
 class Nav
 {
-    public const PAGES = ['about' => 'About Us', 'articles' => 'Articles', 'clients' => 'Our Clients', 'inquiry' => 'Get In Touch', 'login' => 'Login', 'index' => 'Home'];
+    public const PAGES = ['about' => 'About Us', 'articles' => 'Articles', 'digital-products' => 'Digital Products', 'equipments' => 'Equipment', 'games' => 'Games', 'clients' => 'Our Clients', 'inquiry' => 'Get In Touch', 'login' => 'Login', 'index' => 'Home'];
 
     public static function build(): array
     {

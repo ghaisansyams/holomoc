@@ -12,8 +12,6 @@ use Illuminate\Support\Str;
  */
 class Microsite
 {
-    public const LOREM = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.';
-
     public static function layouts(): array
     {
         return [
@@ -58,8 +56,8 @@ class Microsite
                 ['k' => 'title', 't' => 'text', 'l' => 'Headline', 'h' => 'Empty = product name.'],
                 ['k' => 'tagline', 't' => 'text', 'l' => 'Hook / tagline'],
                 ['k' => 'text', 't' => 'textarea', 'l' => 'Supporting text', 'h' => 'Empty = product summary.'],
-                ['k' => 'hook', 't' => 'text', 'l' => 'Second hook (left column)', 'h' => 'A short punchy line under the supporting text. Empty = placeholder text.'],
-                ['k' => 'points', 't' => 'lines', 'l' => 'Quick points (left column)', 'h' => 'One per line, shown as a checklist. Empty = placeholder points.'],
+                ['k' => 'hook', 't' => 'text', 'l' => 'Second hook (left column)', 'h' => 'A short punchy line under the supporting text.'],
+                ['k' => 'points', 't' => 'lines', 'l' => 'Quick points (left column)', 'h' => 'One per line, shown as a checklist.'],
                 ['k' => 'cta_label', 't' => 'text', 'l' => 'Button label'],
                 ['k' => 'image', 't' => 'media', 'l' => 'Key visual', 'h' => 'Empty = first product image.'],
                 ['k' => 'video_url', 't' => 'url', 'l' => 'Video (YouTube / Vimeo / MP4)', 'h' => 'Optional. Adds a play button on the key visual.'],
@@ -71,6 +69,7 @@ class Microsite
                 $title, $lede,
                 ['k' => 'body', 't' => 'html', 'l' => 'Body text'],
                 ['k' => 'image', 't' => 'media', 'l' => 'Image'],
+                ['k' => 'video_url', 't' => 'url', 'l' => 'YouTube video link', 'h' => 'Paste the address of the video (watch, youtu.be or Shorts link). It plays under the description. Vimeo and MP4 work too.'],
                 ['k' => 'steps', 't' => 'list', 'l' => 'Workflow steps', 'tk' => 'title', 'f' => [['k' => 'title', 't' => 'text', 'l' => 'Step'], ['k' => 'text', 't' => 'textarea', 'l' => 'Description']], 'd' => ['title' => '', 'text' => '']],
             ]],
             'features' => ['label' => 'Features', 'icon' => 'layers', 'fields' => [
@@ -82,10 +81,15 @@ class Microsite
                 $title, $lede,
                 ['k' => 'groups', 't' => 'list', 'l' => 'Spec groups', 'tk' => 'group', 'f' => [['k' => 'group', 't' => 'text', 'l' => 'Group name'], ['k' => 'rows', 't' => 'list', 'l' => 'Rows', 'tk' => 'label', 'f' => [['k' => 'label', 't' => 'text', 'l' => 'Label'], ['k' => 'value', 't' => 'text', 'l' => 'Value']], 'd' => ['label' => '', 'value' => '']]], 'd' => ['group' => 'Specification', 'rows' => []]],
             ]],
+            'setup' => ['label' => 'Product set up', 'icon' => 'sliders', 'fields' => [
+                $title, $lede,
+                ['k' => 'image', 't' => 'media', 'l' => 'Set up diagram', 'h' => 'Optional. Shown above the numbered parts.'],
+                ['k' => 'items', 't' => 'list', 'l' => 'Parts', 'tk' => 'title', 'f' => [['k' => 'icon', 't' => 'icon', 'l' => 'Icon'], ['k' => 'title', 't' => 'text', 'l' => 'Title'], ['k' => 'text', 't' => 'textarea', 'l' => 'Description']], 'd' => ['icon' => 'cpu', 'title' => '', 'text' => '']],
+            ]],
             'usecases' => ['label' => 'Applications & use cases', 'icon' => 'compass', 'fields' => [
                 ['k' => 'layout', 't' => 'select', 'l' => 'Layout', 'o' => self::layouts()['usecases']],
                 $title, $lede,
-                ['k' => 'items', 't' => 'list', 'l' => 'Use cases', 'tk' => 'title', 'f' => [['k' => 'title', 't' => 'text', 'l' => 'Title'], ['k' => 'tag', 't' => 'text', 'l' => 'Tag (venue / audience)'], ['k' => 'text', 't' => 'textarea', 'l' => 'Description'], ['k' => 'extra', 't' => 'textarea', 'l' => 'Extra text', 'h' => 'Second paragraph beside the image. Empty = placeholder text.'], ['k' => 'image', 't' => 'media', 'l' => 'Image']], 'd' => ['title' => '', 'tag' => '', 'text' => '', 'extra' => '', 'image' => '']],
+                ['k' => 'items', 't' => 'list', 'l' => 'Use cases', 'tk' => 'title', 'f' => [['k' => 'title', 't' => 'text', 'l' => 'Title'], ['k' => 'tag', 't' => 'text', 'l' => 'Tag (venue / audience)'], ['k' => 'text', 't' => 'textarea', 'l' => 'Description'], ['k' => 'extra', 't' => 'textarea', 'l' => 'Extra text', 'h' => 'Optional second paragraph beside the image.'], ['k' => 'image', 't' => 'media', 'l' => 'Image']], 'd' => ['title' => '', 'tag' => '', 'text' => '', 'extra' => '', 'image' => '']],
             ]],
             'options' => ['label' => 'Custom & config', 'icon' => 'sliders', 'fields' => [
                 $title, $lede,
@@ -108,7 +112,7 @@ class Microsite
             'gallery' => ['label' => 'Gallery', 'icon' => 'film', 'fields' => [
                 ['k' => 'layout', 't' => 'select', 'l' => 'Layout', 'o' => self::layouts()['gallery']],
                 $title, $lede,
-                ['k' => 'extra', 't' => 'textarea', 'l' => 'Extra text (left column)', 'h' => 'Shown beside the images. Empty = placeholder text.'],
+                ['k' => 'extra', 't' => 'textarea', 'l' => 'Extra text (left column)', 'h' => 'Optional. Shown beside the images.'],
                 ['k' => 'items', 't' => 'list', 'l' => 'Images', 'tk' => 'caption', 'f' => [['k' => 'image', 't' => 'media', 'l' => 'Image'], ['k' => 'caption', 't' => 'text', 'l' => 'Caption']], 'd' => ['image' => '', 'caption' => '']],
                 ['k' => 'video_url', 't' => 'url', 'l' => 'Video (YouTube / Vimeo / MP4)'],
             ]],
@@ -156,104 +160,48 @@ class Microsite
             if ($locale !== 'en') $blocks = $data['locales'][$locale]['blocks'] ?? null;
             $blocks ??= $data['blocks'] ?? null;
         }
-        $blocks ??= \App\Support\Cms::withLocale($locale, fn () => self::defaults($p));
+        $fresh = fn () => \App\Support\Cms::withLocale($locale, fn () => self::defaults($p));
+        // Pages saved from the old sample template still hold its filler text: rebuild them, keeping what was typed in the hero.
+        if ($blocks !== null && stripos((string) json_encode($blocks), 'lorem ipsum') !== false) {
+            $typed = array_filter(collect($blocks)->firstWhere('type', 'hero') ?? [], fn ($v) => $v !== '' && $v !== []);
+            $blocks = array_map(fn ($b) => $b['type'] === 'hero' ? array_merge($b, array_diff_key($typed, ['id' => 0, 'nav_label' => 0])) : $b, $fresh());
+        }
+        $blocks ??= $fresh();
         return ['blocks' => array_values($blocks), 'accent' => $p->accent];
     }
 
     /**
-     * Default template follows the client's "Product Page" outline:
-     * hero, concept & workflow, features, tech & spec, use cases, custom & config,
-     * requirements, pricing, FAQ, related + CTA. Real copy comes from the product record;
-     * everything else is placeholder text the client is expected to replace.
+     * Default page, in the client's order: hero, product description, application and use case,
+     * product set up, feature and advantage, parameters, FAQ, then a closing quote button.
+     * The words come from ProductPages and can be changed per product in the builder.
      */
     public static function defaults(Product $p): array
     {
-        [$lead, $uses] = self::splitDescription($p->description);
-        $L = self::LOREM;
+        $c = ProductPages::for($p);
         $img = $p->images->first()?->image;
-        $gallery = $p->images->map(fn ($i) => ['image' => $i->image, 'caption' => ''])->values()->all();
-        $dummy = ['placeholder' => true];
-        $tbc = __('Value to be confirmed');
+        $body = $c['about']
+            ? implode('', array_map(fn ($t) => '<p>' . e($t) . '</p>', $c['about']))
+            : (Cms::clean($p->description) ?: '<p>' . e($c['lead']) . '</p>');
 
-        // The ten sections of the client's "Product Page" outline, in the client's order.
-        // Real copy comes from the product record; everything marked placeholder is dummy text for the client to replace.
-        $blocks = [
-            // 1. Hero / Front Page Hook
-            array_merge(self::newBlock('hero'), ['nav_label' => __('Hero'), 'layout' => 'stack', 'tagline' => $p->tagline ?? '', 'cta_label' => 'Request a quote', 'image' => $img ?? '']),
-            // 2. Concept & Workflow
-            array_merge(self::newBlock('story'), ['nav_label' => __('Concept & Workflow'), 'title' => __('How it works'), 'lede' => '', 'body' => $lead ?: '<p>' . $L . '</p>', 'steps' => [
-                ['title' => __('Brief and survey'), 'text' => $L],
-                ['title' => __('Design and content'), 'text' => $L],
-                ['title' => __('Build and install'), 'text' => $L],
-                ['title' => __('Launch and support'), 'text' => $L],
-            ], 'placeholder' => true]),
-            // 3. Feature & Capabilities
-            array_merge(self::newBlock('features'), $dummy, ['nav_label' => __('Feature & Capabilities'), 'title' => __('Feature and capabilities'), 'layout' => 'grid3', 'items' => array_map(
-                fn ($i) => ['icon' => ['layers', 'cpu', 'wifi', 'shield', 'chart', 'cube'][$i], 'title' => __('Feature :n', ['n' => $i + 1]), 'text' => $L],
-                range(0, 5)
+        return [
+            array_merge(self::newBlock('hero'), ['nav_label' => __('Hero'), 'layout' => 'stack', 'tagline' => $p->tagline ?? '', 'hook' => $c['hook'], 'points' => $c['points'], 'cta_label' => 'Request a quote', 'image' => $img ?? '']),
+            array_merge(self::newBlock('story'), ['nav_label' => __('Product Description'), 'title' => __('Product description'), 'body' => $body, 'video_url' => $c['video'] ?? '', 'steps' => []]),
+            array_merge(self::newBlock('usecases'), ['nav_label' => __('Application & Use Case'), 'title' => __('Where it works best'), 'layout' => 'grid2', 'items' => array_map(
+                fn ($u) => ['title' => $u[0], 'tag' => $u[1], 'text' => $u[2], 'extra' => '', 'image' => ''], $c['uses']
             )]),
-            // 4. Tech & Spec
-            array_merge(self::newBlock('specs'), $dummy, ['nav_label' => __('Tech & Spec'), 'title' => __('Technical specification'), 'lede' => $L, 'groups' => [
-                ['group' => __('Hardware'), 'rows' => [['label' => __('Specification one'), 'value' => $tbc], ['label' => __('Specification two'), 'value' => $tbc], ['label' => __('Specification three'), 'value' => $tbc]]],
-                ['group' => __('Software'), 'rows' => [['label' => __('Specification one'), 'value' => $tbc], ['label' => __('Specification two'), 'value' => $tbc], ['label' => __('Specification three'), 'value' => $tbc]]],
-                ['group' => __('Service'), 'rows' => [['label' => __('Specification one'), 'value' => $tbc], ['label' => __('Specification two'), 'value' => $tbc]]],
-            ]]),
-            // 5. Application & Use Case (real bullets from the product description when they exist)
-            array_merge(self::newBlock('usecases'), ['placeholder' => !$uses, 'nav_label' => __('Application & Use Case'), 'title' => __('Where it works best'), 'layout' => 'grid2', 'items' => $uses
-                ? array_map(fn ($t) => ['title' => $t, 'tag' => '', 'text' => '', 'image' => ''], $uses)
-                : array_map(fn ($i) => ['title' => __('Use case :n', ['n' => $i]), 'tag' => __('Venue or audience'), 'text' => $L, 'image' => ''], [1, 2, 3, 4])]),
-            // 6. Custom & Config
-            array_merge(self::newBlock('options'), $dummy, ['nav_label' => __('Custom & Config'), 'title' => __('Make it yours'), 'lede' => $L, 'options' => [
-                ['title' => __('Look and content'), 'text' => $L, 'choices' => [__('Brand skin'), __('Custom assets'), __('Multi language')]],
-                ['title' => __('Hardware format'), 'text' => $L, 'choices' => [__('Fixed installation'), __('Mobile set'), __('Rental kit')]],
-                ['title' => __('Integrations'), 'text' => $L, 'choices' => ['CRM', __('Payment'), __('Social sharing')]],
-            ]]),
-            // 7. Project Requirement
-            array_merge(self::newBlock('requirements'), $dummy, ['nav_label' => __('Project Requirement'), 'title' => __('What we need from the site'), 'lede' => $L, 'items' => [
-                ['title' => __('Space and power'), 'rows' => [__('Requirement one'), __('Requirement two'), __('Requirement three')]],
-                ['title' => __('Network'), 'rows' => [__('Requirement one'), __('Requirement two')]],
-                ['title' => __('Content and access'), 'rows' => [__('Requirement one'), __('Requirement two'), __('Requirement three')]],
-            ], 'timeline' => [
-                ['phase' => __('Phase one'), 'duration' => __('Duration to be confirmed')],
-                ['phase' => __('Phase two'), 'duration' => __('Duration to be confirmed')],
-                ['phase' => __('Phase three'), 'duration' => __('Duration to be confirmed')],
-                ['phase' => __('Phase four'), 'duration' => __('Duration to be confirmed')],
-            ]]),
-            // 8. Pricing & Engagement
-            array_merge(self::newBlock('pricing'), $dummy, ['nav_label' => __('Pricing & Engagement'), 'title' => __('Pricing and engagement'), 'lede' => $L, 'tiers' => [
-                ['name' => __('Purchase'), 'price' => __('Price to be confirmed'), 'unit' => __('per installation'), 'desc' => $L, 'features' => [__('Inclusion one'), __('Inclusion two'), __('Inclusion three')], 'highlight' => false],
-                ['name' => __('Rental'), 'price' => __('Price to be confirmed'), 'unit' => __('per event'), 'desc' => $L, 'features' => [__('Inclusion one'), __('Inclusion two')], 'highlight' => false],
-                ['name' => __('Managed service'), 'price' => __('Price to be confirmed'), 'unit' => __('per month'), 'desc' => $L, 'features' => [__('Inclusion one'), __('Inclusion two'), __('Inclusion three')], 'highlight' => false],
-            ], 'note' => __('Placeholder packages. Final pricing follows a short discovery call.')]),
-            // 9. FAQ
-            array_merge(self::newBlock('faq'), $dummy, ['nav_label' => 'FAQ', 'title' => __('Frequently asked questions'), 'items' => array_map(
-                fn ($i) => ['q' => __('Question :n?', ['n' => $i]), 'a' => $L],
-                [1, 2, 3, 4, 5]
+            array_merge(self::newBlock('setup'), ['nav_label' => __('Product Set Up'), 'title' => __('Product set up'), 'image' => '', 'items' => array_map(
+                fn ($i) => ['icon' => $i[0], 'title' => $i[1], 'text' => $i[2]], $c['setup']
             )]),
-            // 10. Related Solution / CTA
-            array_merge(self::newBlock('related'), ['nav_label' => __('Related Solution / CTA'), 'title' => __('Often combined with'), 'mode' => 'auto']),
+            array_merge(self::newBlock('features'), ['nav_label' => __('Feature & Advantage'), 'title' => __('Feature and advantage'), 'layout' => 'grid2', 'items' => array_map(
+                fn ($f) => ['icon' => $f[0], 'title' => $f[1], 'text' => $f[2]], $c['features']
+            )]),
+            array_merge(self::newBlock('specs'), ['nav_label' => __('Parameters'), 'title' => __('Parameters'), 'groups' => [
+                ['group' => __('Parameters'), 'rows' => array_map(fn ($r) => ['label' => $r[0], 'value' => $r[1]], $c['params'])],
+            ]]),
+            array_merge(self::newBlock('faq'), ['nav_label' => 'FAQ', 'title' => __('Frequently asked questions'), 'items' => array_map(
+                fn ($q) => ['q' => $q[0], 'a' => $q[1]], $c['faq']
+            )]),
             array_merge(self::newBlock('cta'), ['nav_label' => '', 'title' => __('Bring :name to your venue.', ['name' => $p->name]), 'text' => __('Send us the space and the date and we will come back with next steps.'), 'button' => 'Request a quote']),
         ];
-
-        // Extra product photos become a gallery under the hero; it stays out of the numbered navigation.
-        if (count($gallery) > 1) {
-            array_splice($blocks, 1, 0, [array_merge(self::newBlock('gallery'), ['nav_label' => '', 'title' => __('Gallery'), 'layout' => 'grid', 'items' => $gallery])]);
-        }
-
-        return $blocks;
-    }
-
-    /** Legacy descriptions mix a paragraph or two with "Commonly used by" bullet lists. */
-    public static function splitDescription(?string $html): array
-    {
-        $html = Cms::clean($html);
-        $uses = [];
-        if (preg_match_all('#<li>(.*?)</li>#is', $html, $m)) {
-            $uses = array_values(array_filter(array_map(fn ($t) => trim(html_entity_decode(strip_tags($t))), $m[1])));
-        }
-        $lead = preg_replace('#<(ul|ol)>.*?</\1>#is', '', $html);
-        $lead = preg_replace('#<p>\s*(Commonly used by|Used by|Ideal for|Suitable for)[^<]*:?\s*</p>#i', '', $lead);
-        $lead = trim(preg_replace('#<p>\s*</p>#', '', $lead));
-        return [$lead, $uses];
     }
 }
