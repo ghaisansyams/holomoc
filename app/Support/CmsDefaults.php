@@ -19,6 +19,7 @@ class CmsDefaults
             'portfolio' => self::portfolio(),
             'clients' => self::clients(),
             'pages' => self::pages(),
+            'games', 'equipments', 'digital-products' => self::shop($key),
             default => [],
         };
     }
@@ -39,7 +40,6 @@ class CmsDefaults
                 'title' => __('Immersive {AI} Integrator'),
                 'lede' => __('Integrating AI into everyday experiences to solve real-world challenges and create smarter, more autonomous, and efficient solutions.'),
                 'images' => [],
-                'image' => '',
                 'video_url' => '',
                 'cta_primary' => ['label' => __('Explore the catalog'), 'href' => '#catalog'],
                 'cta_secondary' => ['label' => __('Download brochure'), 'href' => '/brochure/HOLOMOC_BROCHURE.pdf'],
@@ -176,6 +176,41 @@ class CmsDefaults
     }
 
     /** Headlines of the All products and Articles pages, plus the call out under All products. */
+    /** Games, Equipment and Digital Products pages: heading, optional picture and video, and one card per kind of item. */
+    public static function shop(string $key): array
+    {
+        $card = fn (string $icon, string $title, string $text) => ['icon' => $icon, 'title' => __($title), 'text' => __($text), 'image' => '', 'visible' => true];
+        $pages = [
+            'games' => [__('Games'), __('Game content for interactive projection.'),
+                __('A range of game formats to fill interactive floors, walls and tables, ready made or designed around your brand.'), [
+                    $card('projector', 'Floor games', 'Players step, jump and kick on projected scenes that react under their feet.'),
+                    $card('touch', 'Wall games', 'Touch or throw at a projected wall to hit targets and score points.'),
+                    $card('monitor', 'Table games', 'Projected tabletop play that reacts to hands and objects.'),
+                    $card('film', 'Drawing and colouring games', 'Visitors draw or colour, then watch their work come alive on the projection.'),
+                    $card('wifi', 'Motion and sport games', 'Body movement controls the game, for active play and friendly competition.'),
+                    $card('gamepad', 'Custom activation games', 'Game play, visuals and rewards designed for your brand and event.'),
+                ]],
+            'equipments' => [__('Equipment'), __('Hardware we supply.'),
+                __('Projectors, sensors, screens and the other devices that make an installation work.'), [
+                    $card('projector', 'Projectors', 'For walls, floors, domes and objects, chosen for the throw distance and the light in the room.'),
+                    $card('wifi', 'Sensors and cameras', 'Motion, touch and depth sensing for interactive surfaces and games.'),
+                    $card('monitor', 'Screens and TVs', 'Display panels, touch screens and LED surfaces for content and information.'),
+                    $card('cpu', 'Computers and media servers', 'The machines that run the content, the games and the control software.'),
+                    $card('touch', 'Kiosks and stands', 'Touch kiosks, podiums and display stands for self service.'),
+                    $card('sliders', 'Control and accessories', 'Audio, cabling, mounting and control equipment to complete the set.'),
+                ]],
+            'digital-products' => [__('Digital Products'), __('3D assets and digital content.'),
+                __('Ready and custom made 3D material for visualisation, games and immersive installations.'), [
+                    $card('cube', '3D models', 'Objects, characters and environments for real time use or rendering.'),
+                    $card('film', 'Animation and motion graphics', 'Moving content for screens, projection and presentations.'),
+                    $card('sliders', '3D configurators', 'Interactive viewers that let people change colour, material and parts.'),
+                ]],
+        ];
+        [$eyebrow, $title, $lede, $cards] = $pages[$key];
+
+        return ['eyebrow' => $eyebrow, 'title' => $title, 'lede' => $lede, 'image' => '', 'video_url' => '', 'cards' => $cards];
+    }
+
     public static function pages(): array
     {
         return [
@@ -184,6 +219,8 @@ class CmsDefaults
             'products_lede' => __('Every solution from every category, in one place. Filter by section or search by name.'),
             'products_cta_title' => __('Need something that is not on the shelf?'),
             'products_cta_text' => __('Every installation here started as a custom brief. Share yours and we will scope it.'),
+            'section_cta_title' => __('Not sure which one fits?'),
+            'section_cta_text' => __('Describe the venue and the goal. We will recommend a combination from :name and beyond.'),
             'articles_eyebrow' => __('Articles'),
             'articles_title' => __('Notes from the studio.'),
             'articles_lede' => __('Stories, explainers and behind the scenes looks at immersive media, AI and interactive experiences.'),
@@ -200,6 +237,11 @@ class CmsDefaults
         return [
             'title' => __('Portfolio'),
             'lede' => __('Selected works from Holomoc, from planetarium domes to airport wayfinding.'),
+            'cta_title' => __('Have a venue or a brief in mind?'),
+            'cta_text' => __('Tell us about the space, the audience and the date. We will come back with a concept and a rough budget.'),
+            'end_title' => __('Want to see the rest?'),
+            'end_text' => __('Every project Holomoc has to show, in one place.'),
+            'end_button' => __('View all projects'),
             'items' => [
                 $work('Projection Mapping', 'Planetarium Dome Projection & Content', 'Planetarium Jakarta', 'Dome projection and the content shown on it, for Planetarium Jakarta.', 'planetarium-dome.jpg', false),
                 $work('Wayfinding', 'Airport FIDS & Wayfinding', 'Angkasa Pura II', 'Flight information displays and wayfinding at Soekarno Hatta International Airport.', 'wayfinding.jpg'),

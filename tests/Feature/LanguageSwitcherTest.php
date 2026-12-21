@@ -52,7 +52,7 @@ class LanguageSwitcherTest extends TestCase
         $this->actingAs($this->admin());
 
         $this->get('/admin/cms')->assertOk()->assertDontSee('Edit in Indonesian')->assertDontSee('Indonesian version');
-        $this->get('/admin/cms/home?lang=id')->assertOk()->assertDontSee('Bahasa Indonesia')->assertDontSee('No Bahasa Indonesia version');
+        $this->get('/admin/cms/home?lang=id')->assertOk()->assertDontSee('No Bahasa Indonesia version')->assertDontSee('lang=id', false);
         $this->get('/admin/dashboard')->assertOk()->assertDontSee('title="Translations"', false);
     }
 }

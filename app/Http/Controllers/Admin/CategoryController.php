@@ -81,7 +81,6 @@ class CategoryController extends Controller
                 'section_id' => $request['section_id'],
                 'name' => $request['name'],
                 'slug' => $this->generateUniqueSlug(Category::class, $request->name),
-                'description' => $request->input('description') ?: null,
                 'parent_id' => $parentId,
             ];
 
@@ -129,7 +128,6 @@ class CategoryController extends Controller
                     $request->name,
                     $category->id
                 ),
-                'description' => $request->input('description') ?: null,
                 'parent_id' => $parentId,
             ];
 

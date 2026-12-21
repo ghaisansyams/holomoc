@@ -80,10 +80,6 @@
               @endforeach
             </select>
           </div>
-          <div class="form-group">
-            <label>Description <small class="text-muted">(shown at the top of the category page)</small></label>
-            <textarea class="form-control" name="description" rows="3" maxlength="1000"></textarea>
-          </div>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn" data-bs-dismiss="modal">Close</button>
@@ -128,10 +124,6 @@
                 <option value="{{ $pc->id }}">{{ $pc->section->name }} / {{ $pc->name }}</option>
               @endforeach
             </select>
-          </div>
-          <div class="form-group">
-            <label>Description <small class="text-muted">(shown at the top of the category page)</small></label>
-            <textarea class="form-control" name="description" rows="3" maxlength="1000"></textarea>
           </div>
         </div>
         <div class="modal-footer">
@@ -259,7 +251,6 @@
           $('#editForm [name="section_id"]').val(data.section_id).trigger('change');
           $('#editForm [name="name"]').val(data.name);
           $('#editForm [name="parent_id"]').val(data.parent_id || '');
-          $('#editForm [name="description"]').val(data.description || '');
 
           $('#editForm').attr('data-bs-id', id);
           $('#editModal').modal('show');

@@ -45,7 +45,7 @@
     </li>
 @endforeach
 @if($setting && $setting->show_digital_products)
-<li class="sidebar-item {{ Route::is('digital-products') || Route::is('digital-product-detail') || Route::is('digital-product-checkout') ? 'active' : '' }}">
+<li class="sidebar-item {{ Route::is('digital-products') ? 'active' : '' }}">
     <a href="{{ route('digital-products') }}" class="sidebar-link" title="Digital Products">
         <i class="bi bi-folder2 text-white"></i>
         <span>Digital Products</span>
@@ -53,7 +53,7 @@
 </li>
 @endif
 @if($setting && $setting->show_games)
-<li class="sidebar-item {{ Route::is('games') || Route::is('game-detail') || Route::is('game-checkout') ? 'active' : '' }}">
+<li class="sidebar-item {{ Route::is('games') ? 'active' : '' }}">
     <a href="{{ route('games') }}" class="sidebar-link" title="Games">
         <i class="bi bi-controller text-white"></i>
         <span>Games</span>
@@ -61,7 +61,7 @@
 </li>
 @endif
 @if($setting && $setting->show_equipments)
-<li class="sidebar-item {{ Route::is('equipments') || Route::is('equipment-detail') || Route::is('equipment') ? 'active' : '' }}">
+<li class="sidebar-item {{ Route::is('equipments') || Route::is('equipment') ? 'active' : '' }}">
     <a href="{{ route('equipments') }}" class="sidebar-link" title="Equipments">
         <i class="bi bi-stack text-white"></i>
         <span>Equipments</span>
@@ -85,7 +85,7 @@
 
 @auth
   @if(auth()->user()->role == 1)
-  <li class="sidebar-item has-sub {{ Route::is('profile') || Route::is('digital-product-order-history') || Route::is('digital-product-order-detail') || Route::is('game-order-history') || Route::is('game-order-detail') || Route::is('game-rent-history') || Route::is('game-rent-detail') ? 'active' : '' }}">
+  <li class="sidebar-item has-sub {{ Route::is('profile') ? 'active' : '' }}">
       <a href="" class="sidebar-link" title="Profile">
           @if(auth()->user()->profile_image)
               <img src="{{ asset('storage/' . auth()->user()->profile_image) }}" 
@@ -100,15 +100,6 @@
       <ul class="submenu">
           <li class="submenu-item {{ Route::is('profile') ? 'active' : '' }}">
               <a href="{{ route('profile') }}" class="submenu-link px-3">Profile</a>
-          </li>
-          <li class="submenu-item {{ Route::is('digital-product-order-history') || Route::is('digital-product-order-detail') ? 'active' : '' }}">
-              <a href="{{ route('digital-product-order-history') }}" class="submenu-link px-3">Digital Product Order History</a>
-          </li>
-          <li class="submenu-item {{ Route::is('game-order-history') || Route::is('game-order-detail') ? 'active' : '' }}">
-              <a href="{{ route('game-order-history') }}" class="submenu-link px-3">Game Order History</a>
-          </li>
-          <li class="submenu-item {{ Route::is('game-rent-history') || Route::is('game-rent-detail') ? 'active' : '' }}">
-              <a href="{{ route('game-rent-history') }}" class="submenu-link px-3">Game Rent History</a>
           </li>
           <li class="submenu-item">
               <a href="{{ route('logout') }}" class="submenu-link px-3 logout">Logout</a>

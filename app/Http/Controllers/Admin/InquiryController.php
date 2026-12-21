@@ -20,16 +20,16 @@ class InquiryController extends Controller
                 })
                 ->addColumn('verification_status', function ($row) {
                     if ($row->verification_status == 1) {
-                        return '<span class="badge bg-success text-white">Read</span>';
+                        return '<span class="badge bg-secondary text-white">Read</span>';
                     } else {
-                        return '<span class="badge bg-danger text-white">Unread</span>';
+                        return '<span class="badge bg-primary text-white">New</span>';
                     }
                 })
                 ->addColumn('action', function ($row) {
                     $html = '<div class="" style="display: flex; flex-wrap: nowrap; gap: 3px; !important">';
                     $html .= '<button type="button" class="btn btn-info detail" data-id="' . $row->id . '">Show</button>';
                     if ($row->verification_status == 0) {
-                        $html .= '<button type="button" class="btn btn-warning verify" data-id="' . $row->id . '" data-name="' . $row->name . '">Verify</button>';
+                        $html .= '<button type="button" class="btn btn-warning verify" data-id="' . $row->id . '" data-name="' . $row->name . '">Mark as read</button>';
                     }
                     $html .= '<button type="button" class="btn btn-danger delete" data-id="' . $row->id . '" data-name="' . $row->name . '">Delete</button>';
                     $html .= '</div>';
@@ -60,6 +60,8 @@ class InquiryController extends Controller
         if (!$inquiry) {
             return response()->json(['error' => 'Inquiry not found.'], 404);
         }
+
+        if (!$inquiry->mark) $inquiry->update(['mark' => 1]);
 
         return response()->json($inquiry);
     }
@@ -95,7 +97,7 @@ class InquiryController extends Controller
             }
 
             $inquiry->update([
-                'verification_status' => 1,
+                'mark' => 1,
             ]);
 
             return response()->json(['success' => true]);

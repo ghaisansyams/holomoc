@@ -41,18 +41,4 @@ class EquipmentController extends Controller
         return app(CatalogController::class)->shop(\App\Support\Shop::equipment(\App\Models\Equipment::with('images')->where('status', 1)->latest()->get()));
     }
 
-    public function equipmentDetail($slug)
-    {
-        $setting = Setting::where('status', 1)->latest()->first();
-        if ($setting && !$setting->show_equipments) {
-            return view('unavailable');
-        }
-
-        $equipment = Equipment::with('images')
-            ->where('slug', $slug)
-            ->where('status', 1)
-            ->firstOrFail();
-
-        return view('equipment-detail', compact('equipment'));
-    }
 }

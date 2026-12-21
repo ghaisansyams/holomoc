@@ -55,9 +55,49 @@
       case 'text': case 'url': case 'number': {
         label(f, w, id);
         var i = el('input', 'form-control'); i.id = id; i.type = f.t === 'number' ? 'number' : 'text'; i.value = cur == null ? '' : cur; i.maxLength = 500;
-        if (f.t === 'url') i.placeholder = 'https://…  or  /page';
-        i.addEventListener('input', function () { set(f.t === 'number' ? Number(i.value) : i.value); });
-        w.appendChild(i); help(f, w); break;
+        if (f.t === 'url') i.placeholder = f.pick === 'file' ? 'https://…  or  /page  or choose a file' : 'https://…';
+        if (!f.accent) i.addEventListener('input', function () { set(f.t === 'number' ? Number(i.value) : i.value); });
+        if (f.accent) {
+          // The headline is typed as plain text. Words picked below get the gradient; the {braces} are written for you.
+          var marked = {}, core = function (tok) { var m = /^([^\p{L}\p{N}]*)(.*?)([^\p{L}\p{N}]*)$/u.exec(tok); return m || [tok, '', tok, '']; };
+          String(cur || '').replace(/\{([^{}]+)\}/g, function (_, m) { m.split(/\s+/).forEach(function (x) { if (x) marked[x.toLowerCase()] = 1; }); return _; });
+          i.value = String(cur || '').replace(/[{}]/g, '');
+          var row = el('div', 'cf-accent'), lab = el('div', 'cf-accent-l', 'Gradient colour on'), chips = el('div', 'cf-accent-c');
+          row.appendChild(lab); row.appendChild(chips);
+          var compose = function () { return i.value.replace(/\S+/g, function (tok) { var m = core(tok); return m[2] && marked[m[2].toLowerCase()] ? m[1] + '{' + m[2] + '}' + m[3] : tok; }); };
+          var drawAccent = function () {
+            chips.innerHTML = '';
+            var words = i.value.split(/\s+/).filter(Boolean), any = false;
+            words.forEach(function (tok) {
+              var c = core(tok)[2]; if (!c) return;
+              var b = el('button', 'cf-word' + (marked[c.toLowerCase()] ? ' on' : ''), esc(c)); b.type = 'button'; b.setAttribute('aria-pressed', marked[c.toLowerCase()] ? 'true' : 'false');
+              if (marked[c.toLowerCase()]) any = true;
+              b.addEventListener('click', function () { var key = c.toLowerCase(); if (marked[key]) delete marked[key]; else marked[key] = 1; drawAccent(); set(compose()); });
+              chips.appendChild(b);
+            });
+            lab.textContent = words.length ? (any ? 'Gradient colour on (click a word to change)' : 'Click a word to give it the gradient colour') : 'Type the headline first';
+          };
+          i.addEventListener('input', function () { drawAccent(); set(compose()); });
+          w.appendChild(i); w.appendChild(row); drawAccent();
+        } else if (f.t === 'url' && f.pick) {
+          // A link that can also point at a file from the media library (PDF, document, uploaded video).
+          var grp = el('div', 'input-group'), chip = el('div', 'cf-file');
+          var choose = el('button', 'btn btn-outline-primary', f.pick === 'video' ? 'Choose video' : 'Choose file'); choose.type = 'button';
+          var drawChip = function () {
+            var v = i.value, m = /\.(pdf|docx?|xlsx?|pptx?)(\?.*)?$/i.exec(v);
+            chip.hidden = !m; if (!m) return;
+            var name = decodeURIComponent(v.split('?')[0].split('/').pop() || v);
+            chip.innerHTML = '<span class="badge bg-primary">' + esc(m[1].toUpperCase()) + '</span><a target="_blank" rel="noopener">' + esc(name) + '</a><button type="button" class="btn btn-sm btn-link text-danger p-0">Remove</button>';
+            chip.querySelector('a').href = v;
+            chip.querySelector('button').addEventListener('click', function () { confirmDo('Remove this file from the link?', function () { i.value = ''; set(''); drawChip(); }); });
+          };
+          choose.addEventListener('click', function () { window.CmsMedia.pick(function (m) { i.value = m.src || m.url || ''; set(i.value); drawChip(); }, { type: f.pick === 'video' ? 'video' : 'file' }); });
+          i.addEventListener('input', drawChip);
+          grp.appendChild(i); grp.appendChild(choose); w.appendChild(grp); w.appendChild(chip); drawChip();
+        } else {
+          w.appendChild(i);
+        }
+        help(f, w); break;
       }
       case 'textarea': {
         label(f, w, id);
@@ -168,7 +208,7 @@
       var pick = el('button', 'btn btn-sm btn-primary', val ? 'Change' : 'Choose'); pick.type = 'button';
       pick.addEventListener('click', function () { window.CmsMedia.pick(function (m) { val = m.path || m.url; set(val); draw(); }); });
       box.appendChild(th); var col = el('div', 'd-grid gap-1'); col.appendChild(pick);
-      if (val) { var rm = el('button', 'btn btn-sm btn-outline-secondary', 'Remove'); rm.type = 'button'; rm.addEventListener('click', function () { val = ''; set(''); draw(); }); col.appendChild(rm); }
+      if (val) { var rm = el('button', 'btn btn-sm btn-outline-secondary', 'Remove'); rm.type = 'button'; rm.addEventListener('click', function () { confirmDo('Remove this file from the field?', function () { val = ''; set(''); draw(); }); }); col.appendChild(rm); }
       box.appendChild(col);
     }
     draw(); return box;
@@ -196,7 +236,7 @@
   };
 
   function confirmDo(msg, ok) {
-    if (window.Swal) Swal.fire({ title: msg, icon: 'warning', showCancelButton: true, confirmButtonText: 'Delete', confirmButtonColor: '#dc3545' }).then(function (r) { if (r.isConfirmed) ok(); });
+    if (window.Swal) Swal.fire({ title: msg, icon: 'warning', showCancelButton: true, confirmButtonText: 'Yes, remove', cancelButtonText: 'Keep it', confirmButtonColor: '#dc3545' }).then(function (r) { if (r.isConfirmed) ok(); });
     else if (confirm(msg)) ok();
   }
 
@@ -210,6 +250,7 @@
     var ul = el('div', 'cl-list');
     function title(row, i) {
       var v = row[f.tk || 'title'];
+      if (f.tk === 'image') return (f.l ? f.l.replace(/\s*\(.*\)\s*$/, '').replace(/s$/, '') : 'Photo') + ' ' + (i + 1);
       if (f.f === '@nav' && !(v && String(v).trim())) v = ((self.ctx.refs || {})[row.type] || {})[row.ref] || (row.type === 'sections' ? 'New sections (automatic)' : '');
       return (v && String(v).trim()) || (f.l ? f.l.replace(/s$/, '') : 'Item') + ' ' + (i + 1);
     }
@@ -220,6 +261,8 @@
         var h = el('div', 'cl-rh');
         h.innerHTML = '<span class="cl-grip" title="Drag to reorder">⋮⋮</span><button type="button" class="cl-t"></button>';
         var tt = h.querySelector('.cl-t'); tt.textContent = title(row, i);
+        var thumb = null;
+        if (f.tk === 'image') { thumb = el('img', 'cl-thumb'); thumb.alt = ''; thumb.src = row.image ? mediaUrl(row.image) : ''; thumb.hidden = !row.image; h.insertBefore(thumb, tt); }
         var del = el('button', 'btn btn-sm btn-outline-danger', 'Remove'); del.type = 'button';
         del.addEventListener('click', function () { confirmDo('Remove "' + title(row, i) + '"?', function () { rows.splice(rows.indexOf(row), 1); build(); self.changed(); }); });
         if (f.f === '@nav') {
@@ -236,7 +279,8 @@
         var body = el('div', 'cl-rb'); body.hidden = true;
         var built = false;
         tt.addEventListener('click', function () { body.hidden = !body.hidden; if (!built) { built = true; self.renderFields(sub, row, body, depth + 1); } });
-        body.addEventListener('cms:input', function () { tt.textContent = title(row, i); });
+        body.addEventListener('cms:input', function () { tt.textContent = title(row, i); if (thumb) { thumb.hidden = !row.image; if (row.image) thumb.src = mediaUrl(row.image); } });
+        if (f.tk === 'image') { body.hidden = false; built = true; self.renderFields(sub, row, body, depth + 1); }
         r.appendChild(h); r.appendChild(body); ul.appendChild(r);
         r._row = row;
       });

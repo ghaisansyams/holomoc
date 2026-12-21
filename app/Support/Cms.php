@@ -52,7 +52,7 @@ class Cms
         if ($raw === null && $locale !== 'en') {
             $raw = self::raw($key, $mode);
         }
-        return self::merge(CmsDefaults::for($key), $raw ?? []);
+        return self::withHeroPhotos($key, self::merge(CmsDefaults::for($key), $raw ?? []));
     }
 
     /** Stored JSON for a document (null when nothing was ever saved). */
@@ -69,8 +69,26 @@ class Cms
         return self::withLocale($locale, function () use ($key, $locale) {
             $raw = self::raw(self::storeKey($key, $locale), 'draft');
             if ($raw === null && $locale !== 'en') $raw = self::raw($key, 'draft');
-            return self::merge(CmsDefaults::for($key), $raw ?? []);
+            return self::withHeroPhotos($key, self::merge(CmsDefaults::for($key), $raw ?? []));
         });
+    }
+
+    /**
+     * The homepage shows one of three bundled photos when no hero image is chosen. List those three in the
+     * editor so each can be replaced or removed, instead of showing an empty list that hides what visitors see.
+     */
+    private static function withHeroPhotos(string $key, array $doc): array
+    {
+        if ($key !== 'home' || !isset($doc['hero'])) return $doc;
+        $h = $doc['hero'];
+        $has = array_filter((array) ($h['images'] ?? []), fn ($r) => !empty($r['image']));
+        if (!$has) {
+            // An older document may still hold a single image; it becomes the first item of the list.
+            $doc['hero']['images'] = !empty($h['image']) ? [['image' => (string) $h['image']]] : array_map(fn ($p) => ['image' => $p], self::heroPool([]));
+        }
+        unset($doc['hero']['image']);
+
+        return $doc;
     }
 
     public static function row(string $key, string $locale = 'en'): ?SiteContent
@@ -108,6 +126,49 @@ class Cms
         SiteContent::where('key', self::storeKey($key, $locale))->update(['published' => null, 'published_at' => null]);
     }
 
+    /** The navigation as visitors get it right now: published copy merged over the defaults. */
+    public static function liveNav(): array
+    {
+        return self::withLocale('en', fn () => self::merge(CmsDefaults::for('nav'), self::raw('nav', 'published') ?? []));
+    }
+
+    /**
+     * Show or hide one menu item (a catalog section or a site page) on the website straight away.
+     * The change goes into the live copy and into the draft, so nothing else in the menu is published by accident.
+     * An item the stored menu does not list yet is added.
+     */
+    public static function setNavVisible(string $type, string $ref, bool $visible): void
+    {
+        self::$memo = [];
+        $row = self::row('nav');
+        $live = self::liveNav();
+        $draft = $row?->draft ?? $live;
+        $apply = function (array $doc) use ($type, $ref, $visible): array {
+            $items = $doc['items'] ?? [];
+            foreach ($items as &$it) {
+                if (($it['type'] ?? '') === $type && ($it['ref'] ?? '') === $ref) {
+                    $it['visible'] = $visible;
+                    return ['items' => $items] + $doc;
+                }
+            }
+            unset($it);
+            $new = ['type' => $type, 'ref' => $ref, 'label' => '', 'icon' => $type === 'page' ? 'news' : '', 'visible' => $visible, 'children' => []];
+            if ($type === 'section') {
+                $new += ['children_auto' => true];
+                // Before the "all other sections" row, so it keeps its place in the catalog.
+                $at = collect($items)->search(fn ($i) => ($i['type'] ?? '') === 'sections');
+                array_splice($items, $at === false ? count($items) : $at, 0, [$new]);
+            } else {
+                $last = collect($items)->keys()->filter(fn ($k) => ($items[$k]['type'] ?? '') === 'page')->last();
+                array_splice($items, $last === null ? count($items) : $last + 1, 0, [$new]);
+            }
+            return ['items' => $items] + $doc;
+        };
+        SiteContent::updateOrCreate(['key' => 'nav'], [
+            'draft' => $apply($draft), 'published' => $apply($live), 'published_at' => now(), 'updated_by' => Auth::id(),
+        ]);
+    }
+
     /** Associative arrays merge recursively; lists are replaced as a whole. */
     public static function merge(array $base, array $over): array
     {
@@ -131,7 +192,6 @@ class Cms
     public static function heroPool(array $hero): array
     {
         $pool = array_values(array_filter(array_map(fn ($r) => is_array($r) ? (string) ($r['image'] ?? '') : '', (array) ($hero['images'] ?? []))));
-        if (!$pool && !empty($hero['image'])) $pool = [(string) $hero['image']];
         if (!$pool) {
             foreach (['hero-showroom.jpg', 'hero-warehouse.jpg', 'hero-mezzanine.jpg'] as $f) {
                 if (is_file(public_path('revamp/hero/' . $f))) $pool[] = '/revamp/hero/' . $f;

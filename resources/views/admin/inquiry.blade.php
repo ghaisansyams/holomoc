@@ -31,7 +31,7 @@
                                 <th>Name</th>
                                 <th>Email</th>
                                 <th>Phone</th>
-                                <th>Verification Status</th>
+                                <th>Status</th>
                                 <th>Action</th>
                             </tr>
                         </thead>
@@ -98,7 +98,7 @@
                     <div class="col-md-8"><span id="detail-message">-</span></div>
                 </div>
                 <div class="row mb-3">
-                    <div class="col-md-4"><strong>Verification Status:</strong></div>
+                    <div class="col-md-4"><strong>Status:</strong></div>
                     <div class="col-md-8"><span id="detail-verification-status">-</span></div>
                 </div>
                 <div class="row mb-3">
@@ -181,10 +181,8 @@
               $('#detail-message').text(response.message || '-');
               
               const statusMap = {
-                  0: '<span class="badge bg-danger text-white">Unverified</span>',
-                  1: '<span class="badge bg-success text-white">Verified</span>',
-                  'unverified': '<span class="badge bg-danger text-white">Unverified</span>',
-                  'verified': '<span class="badge bg-success text-white">Verified</span>'
+                  0: '<span class="badge bg-primary text-white">New</span>',
+                  1: '<span class="badge bg-secondary text-white">Read</span>'
               };
               $('#detail-verification-status').html(statusMap[response.verification_status] || '-');
               
@@ -234,41 +232,12 @@
   });
 
   $(document).on('click', '.verify', function () {
-      const id = $(this).data('id');
-      const name = $(this).data('name');
-      const url = "{{ route('admin.inquiry.verify', ':id') }}".replace(':id', id);
-
-      Swal.fire({
-          title: 'Verify?',
-          text: `Are you sure you want to verify "${name}"?`,
-          icon: 'question',
-          showCancelButton: true,
-          confirmButtonText: 'Yes, Verify!',
-          cancelButtonText: 'Cancel',
-          confirmButtonColor: '#28a745'
-      }).then(result => {
-          if (result.isConfirmed) {
-              $.LoadingOverlay("show", { zIndex: 99999 });
-              
-              $.post(url, { _token: '{{ csrf_token() }}' })
-                  .done(response => {
-                      Swal.fire({
-                          icon: 'success',
-                          title: 'Success!',
-                          text: response.message || 'Verified successfully.'
-                      });
-                      $('#dataTable').DataTable().ajax.reload();
-                  })
-                  .fail(xhr => {
-                      Swal.fire({
-                          icon: 'error',
-                          title: 'Error!',
-                          text: xhr.responseJSON?.message || 'An error occurred. Please try again.'
-                      });
-                  })
-                  .always(() => $.LoadingOverlay("hide"));
-          }
-      });
+      const url = "{{ route('admin.inquiry.verify', ':id') }}".replace(':id', $(this).data('id'));
+      $.LoadingOverlay("show", { zIndex: 99999 });
+      $.post(url, { _token: '{{ csrf_token() }}' })
+          .done(() => $('#dataTable').DataTable().ajax.reload(null, false))
+          .fail(xhr => Swal.fire({ icon: 'error', title: 'Could not update', text: xhr.responseJSON?.message || 'Please try again.' }))
+          .always(() => $.LoadingOverlay("hide"));
   });
 </script>
 @endpush

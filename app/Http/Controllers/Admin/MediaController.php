@@ -35,7 +35,7 @@ class MediaController extends Controller
     {
         $request->validate([
             'files' => 'required|array|min:1|max:20',
-            'files.*' => 'file|mimetypes:' . implode(',', array_merge(MediaStore::IMAGE_MIMES, MediaStore::VIDEO_MIMES)) . '|max:51200',
+            'files.*' => 'file|mimetypes:' . implode(',', MediaStore::allowedMimes()) . '|max:51200',
         ]);
         $out = [];
         $skipped = 0;
@@ -63,7 +63,7 @@ class MediaController extends Controller
 
     public function replace(Request $request, Media $media)
     {
-        $request->validate(['file' => 'required|file|mimetypes:' . implode(',', array_merge(MediaStore::IMAGE_MIMES, MediaStore::VIDEO_MIMES)) . '|max:51200']);
+        $request->validate(['file' => 'required|file|mimetypes:' . implode(',', MediaStore::allowedMimes()) . '|max:51200']);
         abort_if($media->type === 'embed', 422, 'Embeds have no file to replace.');
         return response()->json(MediaStore::replace($media, $request->file('file')));
     }

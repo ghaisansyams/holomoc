@@ -107,6 +107,8 @@
         'video-wall' => __('Display and system integration for command and control rooms.'),
         '3d-visualization' => __('3D configurators, models and animation that show a product from every angle.'),
     ];
+    // a description written in the admin (Website, then the category) wins over the line above
+    $written = \App\Models\Category::whereIn('slug', $works->pluck('slug')->filter()->all())->get()->pluck('description', 'slug');
 @endphp
 @if ($works->isNotEmpty())
 <section class="sec"><div class="wrap">
@@ -124,7 +126,7 @@
                 <span class="wd-pic">@include('catalog.partials.work-art', ['slug' => $w['slug']])</span>
                 <span class="wd-body">
                     <span class="wd-name">{{ $w['label'] }}</span>
-                    <span class="wd-text">{{ $about[$w['slug']] ?? '' }}</span>
+                    <span class="wd-text">{{ $written[$w['slug']] ?? ($about[$w['slug']] ?? '') }}</span>
                     <span class="wd-foot"><span class="wd-no">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span><span class="wd-go">{{ Icon::svg('arrow-ur', 18) }}</span></span>
                 </span>
             </a>
@@ -170,9 +172,9 @@
             @endforeach
             <li class="pf-end">
                 <p class="pf-showing">{{ __('Showing :shown of :total projects', ['shown' => count($best), 'total' => count($folio['items'])]) }}</p>
-                <h3>{{ __('Want to see the rest?') }}</h3>
-                <p>{{ __('Every project Holomoc has to show, in one place.') }}</p>
-                <a class="btn btn-p" href="{{ route('portfolio') }}">{{ __('View all projects') }} {{ Icon::svg('arrow-ur', 18) }}</a>
+                <h3>{{ $folio['end_title'] ?? __('Want to see the rest?') }}</h3>
+                <p>{{ $folio['end_text'] ?? __('Every project Holomoc has to show, in one place.') }}</p>
+                <a class="btn btn-p" href="{{ route('portfolio') }}">{{ $folio['end_button'] ?? __('View all projects') }} {{ Icon::svg('arrow-ur', 18) }}</a>
             </li>
         </ul>
         <dialog class="jn-pop" data-zoom-pop aria-label="{{ __('Picture') }}">
@@ -346,15 +348,7 @@
 
 @case('contact')
 <section class="sec" style="padding-top:0"><div class="wrap">
-    <div class="band rv">
-        @if ($b['eyebrow'])<span class="eyebrow">{{ $b['eyebrow'] }}</span>@endif
-        <h2 class="h-2" style="margin-top:14px">{{ $b['title'] }}</h2>
-        @if ($b['text'])<p class="lede" style="margin-bottom:28px">{{ $b['text'] }}</p>@endif
-        <div style="display:flex;gap:12px;flex-wrap:wrap">
-            <a class="btn btn-p" href="{{ route('inquiry') }}">{{ __($b['button'] ?: 'Request a quote') }} {{ Icon::svg('arrow', 18) }}</a>
-            <a class="btn btn-g" href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $contact->phone_number ?? '') }}" rel="noopener">{{ __('Chat on WhatsApp') }}</a>
-        </div>
-    </div>
+    @include('catalog.partials.cta-band', ['eyebrow' => $b['eyebrow'] ?? '', 'title' => $b['title'], 'text' => $b['text'] ?? '', 'button' => $b['button'] ?: null])
 </div></section>
 @break
 

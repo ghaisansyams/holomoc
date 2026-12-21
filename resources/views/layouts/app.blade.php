@@ -808,18 +808,24 @@
                             <a href="{{ route('index') }}"><img src="{{ asset('holomoc.png') }}" alt="" srcset=""></a>
                         </div>
                         <div class="d-flex align-items-center gap-1">
-                            <select id="language-select" class="form-select form-select-sm notranslate" translate="no">
-                                <option value="en">en EN</option>
-                                <option value="id">id ID</option>
-                                <option value="zh-CN">zh 中文</option>
-                                <option value="ja">ja 日本語</option>
-                                <option value="ko">ko 한국어</option>
-                                <option value="ar">ar عربي</option>
-                                <option value="fr">fr FR</option>
-                                <option value="de">de DE</option>
-                                <option value="es">es ES</option>
-                                <option value="ru">ru РУ</option>
+                            {{-- same language menu as the public site; the hidden select keeps the translate script below working --}}
+                            <select id="language-select" class="notranslate" translate="no" hidden tabindex="-1" aria-hidden="true">
+                                @foreach (config('holomoc.languages') as $l)
+                                    <option value="{{ $l['code'] }}">{{ $l['short'] }}</option>
+                                @endforeach
                             </select>
+                            <div class="alang notranslate" translate="no" data-alang>
+                                <button type="button" class="alang-b" data-alang-btn aria-haspopup="listbox" aria-expanded="false" aria-label="Language" title="Language">
+                                    <img class="fl" src="{{ asset('revamp/flags/gb.svg') }}" alt="" width="22" height="16" data-alang-flag>
+                                    <span class="lc" data-alang-code>EN</span>
+                                    <i class="bi bi-chevron-down chv"></i>
+                                </button>
+                                <ul class="alang-m" role="listbox" aria-label="Language" hidden>
+                                    @foreach (config('holomoc.languages') as $l)
+                                        <li role="presentation"><button type="button" role="option" data-code="{{ $l['code'] }}" data-flag="{{ asset('revamp/flags/' . $l['flag']) }}" data-short="{{ $l['short'] }}" aria-selected="false"><img class="fl" src="{{ asset('revamp/flags/' . $l['flag']) }}" alt="" width="22" height="16" loading="lazy"><span>{{ $l['name'] }}</span></button></li>
+                                    @endforeach
+                                </ul>
+                            </div>
                             @if (Route::is('admin.*'))
                             <button type="button" class="a-theme" id="aTheme" aria-label="Toggle light and dark mode" title="Toggle light and dark mode">
                                 <i class="bi bi-sun-fill a-sun"></i><i class="bi bi-moon-stars-fill a-moon"></i>
@@ -1110,6 +1116,54 @@
         $('#createModal, #editModal').on('hidden.bs.modal', function () {
             $(this).find('.select-icon').select2('destroy');
         });
+
+        /* ── Language menu (same look as the public site) ── */
+        (function () {
+            var box = document.querySelector('[data-alang]'), sel = document.getElementById('language-select');
+            if (!box || !sel) return;
+            var btn = box.querySelector('[data-alang-btn]'), menu = box.querySelector('.alang-m'), opts = [].slice.call(menu.querySelectorAll('[data-code]'));
+            function show() {
+                var v = sel.value, cur = opts.filter(function (o) { return o.dataset.code === v; })[0] || opts[0];
+                opts.forEach(function (o) { o.setAttribute('aria-selected', o === cur ? 'true' : 'false'); });
+                box.querySelector('[data-alang-flag]').src = cur.dataset.flag;
+                box.querySelector('[data-alang-code]').textContent = cur.dataset.short;
+            }
+            function place() {
+                var r = btn.getBoundingClientRect(), w = Math.min(236, window.innerWidth - 24);
+                menu.style.width = w + 'px';
+                menu.style.top = (r.bottom + 8) + 'px';
+                menu.style.left = Math.max(12, Math.min(r.left, window.innerWidth - w - 12)) + 'px';
+            }
+            function toggle(open) {
+                if (open) place();
+                menu.hidden = !open;
+                btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+                if (open) (menu.querySelector('[aria-selected="true"]') || opts[0]).focus();
+            }
+            window.addEventListener('load', show);
+            show();
+            btn.addEventListener('click', function () { toggle(menu.hidden); });
+            opts.forEach(function (o) {
+                o.addEventListener('click', function () {
+                    toggle(false);
+                    if (sel.value === o.dataset.code) return;
+                    sel.value = o.dataset.code;
+                    show();
+                    sel.dispatchEvent(new Event('change'));
+                });
+            });
+            document.addEventListener('click', function (e) { if (!menu.hidden && !box.contains(e.target)) toggle(false); });
+            document.addEventListener('keydown', function (e) {
+                if (menu.hidden) return;
+                if (e.key === 'Escape') { toggle(false); btn.focus(); }
+                if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    var i = opts.indexOf(document.activeElement); i = (i + (e.key === 'ArrowDown' ? 1 : -1) + opts.length) % opts.length; opts[i].focus();
+                }
+            });
+            window.addEventListener('resize', function () { if (!menu.hidden) place(); });
+            window.addEventListener('scroll', function () { if (!menu.hidden) toggle(false); }, true);
+        })();
 
         /* ── Google Translate language switcher ── */
         (function () {

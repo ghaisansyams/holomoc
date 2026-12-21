@@ -15,7 +15,19 @@ class MediaStore
 {
     public const IMAGE_MIMES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/svg+xml'];
     public const VIDEO_MIMES = ['video/mp4', 'video/webm'];
+    /** Files people download from a button: brochures, price lists, spec sheets. */
+    public const DOC_MIMES = [
+        'application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+        'application/vnd.ms-excel', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        'application/vnd.ms-powerpoint', 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+    ];
     private const MAX_EDGE = 2400;
+
+    /** Every mime type the library takes, for upload validation. */
+    public static function allowedMimes(): array
+    {
+        return array_merge(self::IMAGE_MIMES, self::VIDEO_MIMES, self::DOC_MIMES);
+    }
 
     public static function upload(UploadedFile $file, ?string $folder = null, ?string $alt = null): Media
     {
@@ -27,7 +39,7 @@ class MediaStore
             return $dupe;
         }
 
-        $type = in_array($mime, self::VIDEO_MIMES, true) ? 'video' : 'image';
+        $type = in_array($mime, self::VIDEO_MIMES, true) ? 'video' : (in_array($mime, self::DOC_MIMES, true) ? 'file' : 'image');
         $ext = self::extension($mime, $file->getClientOriginalExtension());
         $dir = 'media/' . date('Y/m');
         $name = Str::lower(Str::random(16)) . '.' . $ext;
@@ -78,7 +90,7 @@ class MediaStore
         $mime = $disk->mimeType($path) ?: 'image/jpeg';
         [$w, $h] = @getimagesizefromstring($bytes) ?: [null, null];
         return Media::create([
-            'type' => str_starts_with($mime, 'video/') ? 'video' : 'image', 'path' => $path, 'original_name' => basename($path), 'mime' => $mime,
+            'type' => str_starts_with($mime, 'video/') ? 'video' : (in_array($mime, self::DOC_MIMES, true) ? 'file' : 'image'), 'path' => $path, 'original_name' => basename($path), 'mime' => $mime,
             'size' => strlen($bytes), 'width' => $w, 'height' => $h, 'alt' => $alt, 'folder' => $folder, 'hash' => $hash,
         ]);
     }
@@ -98,7 +110,10 @@ class MediaStore
     {
         return match ($mime) {
             'image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp', 'image/gif' => 'gif',
-            'image/svg+xml' => 'svg', 'video/mp4' => 'mp4', 'video/webm' => 'webm',
+            'image/svg+xml' => 'svg', 'video/mp4' => 'mp4', 'video/webm' => 'webm', 'application/pdf' => 'pdf',
+            'application/msword' => 'doc', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' => 'docx',
+            'application/vnd.ms-excel' => 'xls', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' => 'xlsx',
+            'application/vnd.ms-powerpoint' => 'ppt', 'application/vnd.openxmlformats-officedocument.presentationml.presentation' => 'pptx',
             default => preg_replace('/[^a-z0-9]/', '', Str::lower($fallback)) ?: 'bin',
         };
     }

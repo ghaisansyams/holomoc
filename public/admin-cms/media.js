@@ -14,14 +14,15 @@
   function human(n) { return n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'; }
 
   function Library(root, opts) {
-    var self = this; this.opts = opts || {}; this.root = root; this.type = ''; this.q = ''; this.page = 1;
+    var self = this; this.opts = opts || {}; this.root = root; this.type = this.opts.type || ''; this.q = ''; this.page = 1;
     root.innerHTML = '';
     var bar = el('div', 'ml-bar');
     this.search = el('input', 'form-control form-control-sm'); this.search.type = 'search'; this.search.placeholder = 'Search file name or alt text…';
     this.filter = el('select', 'form-select form-select-sm');
-    [['', 'All types'], ['image', 'Images'], ['video', 'Videos'], ['embed', 'Video embeds']].forEach(function (o) { var op = el('option', '', o[1]); op.value = o[0]; self.filter.appendChild(op); });
+    [['', 'All types'], ['image', 'Images'], ['video', 'Videos'], ['embed', 'Video embeds'], ['file', 'Documents']].forEach(function (o) { var op = el('option', '', o[1]); op.value = o[0]; self.filter.appendChild(op); });
+    this.filter.value = this.type;
     var up = el('label', 'btn btn-sm btn-primary mb-0', 'Upload files'); this.file = el('input'); this.file.type = 'file'; this.file.multiple = true; this.file.hidden = true;
-    this.file.accept = 'image/jpeg,image/png,image/webp,image/gif,image/svg+xml,video/mp4,video/webm'; up.appendChild(this.file);
+    this.file.accept = 'image/jpeg,image/png,image/webp,image/gif,image/svg+xml,video/mp4,video/webm,application/pdf,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx'; up.appendChild(this.file);
     var emb = el('button', 'btn btn-sm btn-outline-primary', 'Add video link'); emb.type = 'button';
     bar.appendChild(this.search); bar.appendChild(this.filter); bar.appendChild(up); bar.appendChild(emb);
     this.status = el('div', 'ml-status small text-muted'); this.grid = el('div', 'ml-grid'); this.more = el('button', 'btn btn-sm btn-outline-secondary mt-3', 'Load more'); this.more.type = 'button'; this.more.hidden = true;
@@ -58,7 +59,7 @@
   Library.prototype.tile = function (m) {
     var self = this, t = el('div', 'ml-tile'); t.tabIndex = 0;
     var th = el('div', 'ml-th');
-    if (m.type === 'image') th.innerHTML = '<img loading="lazy" alt="">', th.firstChild.src = m.thumb_src || m.src; else th.innerHTML = '<span class="ml-ic">' + (m.type === 'video' ? 'VIDEO' : 'LINK') + '</span>';
+    if (m.type === 'image') th.innerHTML = '<img loading="lazy" alt="">', th.firstChild.src = m.thumb_src || m.src; else th.innerHTML = '<span class="ml-ic">' + (m.type === 'video' ? 'VIDEO' : (m.type === 'file' ? esc(((m.original_name || m.src || '').split('.').pop() || 'FILE').toUpperCase().slice(0, 5)) : 'LINK')) + '</span>';
     var nm = el('div', 'ml-nm', esc(m.original_name || m.url || ('#' + m.id)));
     var meta = el('div', 'ml-meta', (m.width ? m.width + '×' + m.height + ' · ' : '') + (m.size ? human(m.size) : (m.type === 'embed' ? 'embed' : '')));
     t.appendChild(th); t.appendChild(nm); t.appendChild(meta);
@@ -80,7 +81,7 @@
       '<label class="btn btn-outline-secondary btn-sm mb-0">Replace file<input type="file" hidden></label>' +
       '<button class="btn btn-outline-danger btn-sm" value="delete">Delete</button><button class="btn btn-link btn-sm" value="close">Close</button></div></div></form>';
     var prev = d.querySelector('.ml-prev');
-    if (m.type === 'image') prev.innerHTML = '<img alt="">', prev.firstChild.src = m.src; else if (m.type === 'video') prev.innerHTML = '<video controls preload="metadata"></video>', prev.firstChild.src = m.src; else prev.innerHTML = '<a target="_blank" rel="noopener">' + esc(m.url) + '</a>', prev.firstChild.href = m.url;
+    if (m.type === 'image') prev.innerHTML = '<img alt="">', prev.firstChild.src = m.src; else if (m.type === 'video') prev.innerHTML = '<video controls preload="metadata"></video>', prev.firstChild.src = m.src; else prev.innerHTML = '<a target="_blank" rel="noopener">' + esc(m.type === 'file' ? 'Open the file' : m.url) + '</a>', prev.firstChild.href = m.src || m.url;
     d.querySelector('[name=alt]').value = m.alt || ''; d.querySelector('[name=folder]').value = m.folder || '';
     d.querySelector('[readonly]').value = m.src || m.url || '';
     document.body.appendChild(d); d.showModal();
@@ -106,10 +107,10 @@
 
   window.CmsMedia = {
     mount: function (root) { return new Library(root, {}); },
-    pick: function (cb) {
+    pick: function (cb, opts) {
       var d = el('dialog', 'ml-pick'); d.innerHTML = '<div class="ml-pick-h"><b>Choose from the media library</b><button type="button" class="btn-close" aria-label="Close"></button></div><div class="ml-pick-b"></div>';
       document.body.appendChild(d); d.showModal();
-      new Library(d.querySelector('.ml-pick-b'), { onPick: function (m) { d.close(); cb(m); } });
+      new Library(d.querySelector('.ml-pick-b'), { type: (opts || {}).type || '', onPick: function (m) { d.close(); cb(m); } });
       d.querySelector('.btn-close').addEventListener('click', function () { d.close(); });
       d.addEventListener('close', function () { d.remove(); });
     }

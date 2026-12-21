@@ -27,6 +27,7 @@ class DashboardController extends Controller
             'articles_published' => Article::where('status', 1)->where('article_status', 1)->count(),
             'media' => Media::count(),
             'inquiries' => Inquiry::where('status', 1)->count(),
+            'inquiries_new' => Inquiry::unread()->count(),
         ];
 
         $recent = collect()
@@ -35,14 +36,16 @@ class DashboardController extends Controller
             ->merge(SiteContent::latest('updated_at')->limit(8)->get()->map(fn ($d) => ['type' => 'Page content', 'title' => ucfirst($d->key), 'at' => $d->updated_at, 'url' => route('admin.cms.edit', $d->key), 'draft' => $d->hasUnpublishedChanges()]))
             ->sortByDesc('at')->take(10)->values();
 
-        $attention = collect([
-            ['n' => $stats['drafts'], 'text' => 'products are hidden drafts', 'url' => route('admin.product.index')],
-            ['n' => Product::where('status', 1)->whereNotNull('microsite_draft')->get()->filter->hasUnpublishedChanges()->count(), 'text' => 'microsites have unpublished changes', 'url' => route('admin.product.index')],
-            ['n' => Product::where('status', 1)->doesntHave('images')->count(), 'text' => 'products have no image', 'url' => route('admin.product.index')],
-            ['n' => Media::where('type', 'image')->where(fn ($q) => $q->whereNull('alt')->orWhere('alt', ''))->count(), 'text' => 'images are missing alt text', 'url' => route('admin.media.index')],
-            ['n' => SiteContent::all()->filter->hasUnpublishedChanges()->count(), 'text' => 'page documents have unpublished changes', 'url' => route('admin.cms.index')],
+        // Only things that still need a person. A product that was hidden on purpose is not one of them.
+        $todo = collect([
+            ['n' => SiteContent::all()->filter->hasUnpublishedChanges()->count(), 'one' => 'page has edits that are not live yet', 'many' => 'pages have edits that are not live yet', 'hint' => 'Open it and press Publish.', 'icon' => 'bi-file-earmark-text', 'url' => route('admin.cms.index')],
+            ['n' => Product::where('status', 1)->whereNotNull('microsite_draft')->get()->filter->hasUnpublishedChanges()->count(), 'one' => 'product page has edits that are not live yet', 'many' => 'product pages have edits that are not live yet', 'hint' => 'Open the product and press Publish.', 'icon' => 'bi-box-seam', 'url' => route('admin.product.index')],
+            ['n' => Product::where('status', 1)->doesntHave('images')->count(), 'one' => 'product has no picture', 'many' => 'products have no picture', 'hint' => 'Add one so the card is not empty.', 'icon' => 'bi-image', 'url' => route('admin.product.index')],
+            ['n' => Media::where('type', 'image')->where(fn ($q) => $q->whereNull('alt')->orWhere('alt', ''))->count(), 'one' => 'image has no description', 'many' => 'images have no description', 'hint' => 'A short description helps search engines and screen readers.', 'icon' => 'bi-card-text', 'url' => route('admin.media.index')],
         ])->filter(fn ($a) => $a['n'] > 0)->values();
 
-        return view('admin.dashboard', compact('stats', 'recent', 'attention'));
+        $latest = Inquiry::with('product')->where('status', 1)->latest()->limit(5)->get();
+
+        return view('admin.dashboard', compact('stats', 'recent', 'todo', 'latest'));
     }
 }

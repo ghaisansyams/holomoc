@@ -28,5 +28,5 @@
     </ul>
 </div>
 <div style="height:56px"></div>
-@include('catalog.partials.cta', ['title' => __('Have a venue or a brief in mind?'), 'text' => __('Tell us about the space, the audience and the date. We will come back with a concept and a rough budget.')])
+@include('catalog.partials.cta', ['title' => $page['cta_title'] ?? __('Have a venue or a brief in mind?'), 'text' => $page['cta_text'] ?? __('Tell us about the space, the audience and the date. We will come back with a concept and a rough budget.')])
 @endsection

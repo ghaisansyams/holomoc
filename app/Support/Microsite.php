@@ -60,7 +60,7 @@ class Microsite
                 ['k' => 'points', 't' => 'lines', 'l' => 'Quick points (left column)', 'h' => 'One per line, shown as a checklist.'],
                 ['k' => 'cta_label', 't' => 'text', 'l' => 'Button label'],
                 ['k' => 'image', 't' => 'media', 'l' => 'Key visual', 'h' => 'Empty = first product image.'],
-                ['k' => 'video_url', 't' => 'url', 'l' => 'Video (YouTube / Vimeo / MP4)', 'h' => 'Optional. Adds a play button on the key visual.'],
+                ['k' => 'video_url', 't' => 'url', 'pick' => 'video', 'l' => 'Video (YouTube / Vimeo / MP4)', 'h' => 'Optional. Adds a play button on the key visual.'],
                 ['k' => 'highlights', 't' => 'list', 'l' => 'Key facts', 'max' => 4, 'tk' => 'value', 'f' => [['k' => 'value', 't' => 'text', 'l' => 'Value'], ['k' => 'label', 't' => 'text', 'l' => 'Label']], 'd' => ['value' => '', 'label' => '']],
                 ['k' => 'badges', 't' => 'lines', 'l' => 'Badges', 'h' => 'One per line.'],
             ]],
@@ -114,7 +114,7 @@ class Microsite
                 $title, $lede,
                 ['k' => 'extra', 't' => 'textarea', 'l' => 'Extra text (left column)', 'h' => 'Optional. Shown beside the images.'],
                 ['k' => 'items', 't' => 'list', 'l' => 'Images', 'tk' => 'caption', 'f' => [['k' => 'image', 't' => 'media', 'l' => 'Image'], ['k' => 'caption', 't' => 'text', 'l' => 'Caption']], 'd' => ['image' => '', 'caption' => '']],
-                ['k' => 'video_url', 't' => 'url', 'l' => 'Video (YouTube / Vimeo / MP4)'],
+                ['k' => 'video_url', 't' => 'url', 'pick' => 'video', 'l' => 'Video (YouTube / Vimeo / MP4)'],
             ]],
             'text' => ['label' => 'Free text', 'icon' => 'news', 'fields' => [
                 $title,
@@ -130,7 +130,7 @@ class Microsite
                 $title,
                 ['k' => 'text', 't' => 'textarea', 'l' => 'Text'],
                 ['k' => 'button', 't' => 'text', 'l' => 'Button label'],
-                ['k' => 'href', 't' => 'url', 'l' => 'Button link', 'h' => 'Empty = inquiry form for this product.'],
+                ['k' => 'href', 't' => 'url', 'pick' => 'file', 'l' => 'Button link', 'h' => 'Paste a link, or choose a PDF or other file from the media library.', 'h' => 'Empty = inquiry form for this product.'],
             ]],
         ];
     }

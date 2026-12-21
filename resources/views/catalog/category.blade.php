@@ -37,5 +37,5 @@
 </div>
 
 <div style="height:56px"></div>
-@include('catalog.partials.cta', ['title' => __('Need something that is not on the shelf?'), 'text' => __('Every installation here started as a custom brief. Share yours and we will scope it.')])
+@include('catalog.partials.cta', ['spaced' => true, 'title' => $cta['products_cta_title'] ?? __('Need something that is not on the shelf?'), 'text' => $cta['products_cta_text'] ?? __('Every installation here started as a custom brief. Share yours and we will scope it.')])
 @endsection

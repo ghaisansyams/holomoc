@@ -96,7 +96,6 @@ class SectionController extends Controller
             Section::create([
                 'name' => $request->name,
                 'icon' => $iconPath,
-                'description' => $request->description ?: null,
                 'slug' => $this->generateUniqueSlug(Section::class, $request->name),
             ]);
 
@@ -154,7 +153,6 @@ class SectionController extends Controller
 
             $section->update([
                 'name' => $request->name,
-                'description' => $request->description ?: null,
                 'slug' => $this->generateUniqueSlug(
                     Section::class,
                     $request->name,

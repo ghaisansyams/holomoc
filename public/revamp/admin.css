@@ -316,3 +316,28 @@ html[data-bs-theme] .cl-rh { flex-wrap: wrap; }
 }
 html[data-bs-theme] input[type='file']::file-selector-button { background: var(--a-surface) !important; color: var(--a-text) !important; border: 0; border-right: 1px solid var(--a-line2); border-radius: 0; padding: .65rem 1rem; margin: -.65rem 1rem -.65rem -.9rem; font-weight: 600; cursor: pointer; }
 html[data-bs-theme] input[type='file']:hover::file-selector-button { background: var(--a-ember) !important; color: var(--a-ink) !important; }
+
+/* Dark mode parity: Mazer's app-dark.css overrides geometry, so pin it to the light values */
+html[data-bs-theme] #sidebar ul.wm-tree, html[data-bs-theme] #sidebar ul.wm-sub { padding-left: 0 !important; }
+html[data-bs-theme] .a-theme, html[data-bs-theme] .wm-eye, html[data-bs-theme] .wm-caret { border-radius: 10px !important; }
+html[data-bs-theme] #sidebar button.wm-name, html[data-bs-theme] #sidebar button.wm-name.wm-open { font-size: 15px !important; }
+html[data-bs-theme] .card-body { padding: 22px 26px !important; }
+html[data-bs-theme] fieldset.cf-group { border: 1px solid var(--a-line2) !important; border-radius: 14px !important; padding: 14px 14px 2px !important; margin: 0 0 14px !important; min-width: 0; }
+html[data-bs-theme] .cf-group > legend { float: none !important; width: auto !important; padding: 0 8px !important; font-size: 13px !important; font-weight: 700 !important; margin-bottom: 8px !important; }
+html[data-bs-theme] label.form-check.form-switch { display: flex; }
+html[data-bs-theme] .table > :not(caption) > * > * { padding: .85rem .9rem !important; }
+
+/* Language menu, same look as the public site */
+html[data-bs-theme] .alang { position: relative; }
+html[data-bs-theme] .alang-b { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 10px; border: 1px solid var(--a-line2); border-radius: 12px; background: transparent; color: var(--a-text); font-weight: 600; font-size: 14px; cursor: pointer; transition: background .2s, border-color .2s; }
+html[data-bs-theme] .alang-b:hover, html[data-bs-theme] .alang-b[aria-expanded='true'] { background: var(--a-surface2); border-color: var(--a-faint); }
+html[data-bs-theme] .alang .fl { flex: none; width: 22px; height: 16px; border-radius: 3px; object-fit: cover; box-shadow: 0 0 0 1px var(--a-line); }
+html[data-bs-theme] .alang .chv { font-size: 11px; opacity: .7; transition: transform .2s; }
+html[data-bs-theme] .alang-b[aria-expanded='true'] .chv { transform: rotate(180deg); }
+html[data-bs-theme] .alang-m { position: fixed; z-index: 2000; max-height: min(72vh, 460px); overflow-y: auto; display: grid; gap: 2px; margin: 0; padding: 6px; list-style: none; background: var(--a-surface); border: 1px solid var(--a-line2); border-radius: 16px; box-shadow: var(--a-shadow); }
+html[data-bs-theme] .alang-m[hidden] { display: none; }
+html[data-bs-theme] .alang-m button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 9px 10px; border: 0; border-radius: 10px; background: transparent; text-align: left; font-size: 14px; color: var(--a-muted); cursor: pointer; }
+html[data-bs-theme] .alang-m button:hover, html[data-bs-theme] .alang-m button:focus-visible { background: var(--a-surface2); color: var(--a-text); outline: none; }
+html[data-bs-theme] .alang-m button[aria-selected='true'] { color: var(--a-text); font-weight: 600; }
+html[data-bs-theme] .alang-m button[aria-selected='true']::after { content: ''; margin-left: auto; width: 8px; height: 8px; border-radius: 50%; background: var(--a-ember); }
+@media (max-width: 420px) { html[data-bs-theme] .alang-b { height: 36px; padding: 0 8px; } html[data-bs-theme] .alang .lc { display: none; } }

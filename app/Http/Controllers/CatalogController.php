@@ -88,7 +88,7 @@ class CatalogController extends Controller
         $section = Section::with(['categories' => fn ($q) => $q->where('status', 1)->orderBy('order')])->where('slug', $section)->where('status', 1)->firstOrFail();
         $products = $this->products()->whereIn('category_id', $section->categories->pluck('id'))->with(['category.section', 'images'])->orderBy('name')->get();
 
-        return view('catalog.section', compact('section', 'products'));
+        return view('catalog.section', compact('section', 'products') + ['cta' => Cms::doc('pages')]);
     }
 
     public function category($section, $category)
@@ -103,7 +103,7 @@ class CatalogController extends Controller
         // Only one product here: go straight to it. From two products on, the visitor chooses on the category page.
         if ($products->count() === 1 && !Cms::previewing()) return redirect()->to($products->first()->url());
 
-        return view('catalog.category', compact('section', 'category', 'products'));
+        return view('catalog.category', compact('section', 'category', 'products') + ['cta' => Cms::doc('pages')]);
     }
 
     public function productDetail($section, $category, $slug)

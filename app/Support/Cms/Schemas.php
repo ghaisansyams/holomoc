@@ -22,6 +22,7 @@ class Schemas
             'portfolio' => self::portfolio(),
             'clients' => self::clients(),
             'pages' => self::pages(),
+            'games', 'equipments', 'digital-products' => self::shop(),
             default => [],
         };
     }
@@ -33,7 +34,7 @@ class Schemas
             ['k' => 'label', 't' => 'text', 'l' => 'Label', 'h' => 'Empty = use the real name of the section / category / product.'],
             ['k' => 'icon', 't' => 'icon', 'l' => 'Icon', 'hide' => ['type', ['heading', 'category', 'product']]],
             ['k' => 'ref', 't' => 'ref', 'l' => 'Points to', 'show' => ['type', ['section', 'category', 'product', 'page']]],
-            ['k' => 'href', 't' => 'url', 'l' => 'Link', 'show' => ['type', ['url']]],
+            ['k' => 'href', 't' => 'url', 'l' => 'Link', 'pick' => 'file', 'h' => 'Paste a link, or choose a PDF or other file from the media library.', 'show' => ['type', ['url']]],
             ['k' => 'children_auto', 't' => 'toggle', 'l' => 'List its categories automatically', 'show' => ['type', ['section']]],
             ['k' => 'visible', 't' => 'toggle', 'l' => 'Visible'],
             ['k' => 'children', 't' => 'list', 'l' => 'Sub-items', 'f' => '@nav', 'tk' => 'label', 'max' => 20, 'd' => ['type' => 'url', 'label' => 'New item', 'icon' => 'arrow-ur', 'ref' => '', 'href' => '/', 'visible' => true, 'children_auto' => true, 'children' => []]],
@@ -45,7 +46,7 @@ class Schemas
         $head = [['k' => 'eyebrow', 't' => 'text', 'l' => 'Eyebrow'], ['k' => 'title', 't' => 'text', 'l' => 'Title'], ['k' => 'text', 't' => 'textarea', 'l' => 'Text']];
         $icon = ['k' => 'icon', 't' => 'icon', 'l' => 'Icon'];
         $types = [
-            'pillars' => ['label' => 'Entry cards', 'icon' => 'grid', 'fields' => [['k' => 'items', 't' => 'list', 'l' => 'Cards', 'tk' => 'title', 'max' => 8, 'f' => [$icon, ['k' => 'title', 't' => 'text', 'l' => 'Title'], ['k' => 'text', 't' => 'textarea', 'l' => 'Text'], ['k' => 'href', 't' => 'url', 'l' => 'Link']], 'd' => ['icon' => 'grid', 'title' => '', 'text' => '', 'href' => '/']]]],
+            'pillars' => ['label' => 'Entry cards', 'icon' => 'grid', 'fields' => [['k' => 'items', 't' => 'list', 'l' => 'Cards', 'tk' => 'title', 'max' => 8, 'f' => [$icon, ['k' => 'title', 't' => 'text', 'l' => 'Title'], ['k' => 'text', 't' => 'textarea', 'l' => 'Text'], ['k' => 'href', 't' => 'url', 'l' => 'Link', 'pick' => 'file', 'h' => 'Paste a link, or choose a PDF or other file from the media library.']], 'd' => ['icon' => 'grid', 'title' => '', 'text' => '', 'href' => '/']]]],
             'stats' => ['label' => 'Key numbers', 'icon' => 'chart', 'fields' => [['k' => 'eyebrow', 't' => 'text', 'l' => 'Eyebrow'], ['k' => 'title', 't' => 'text', 'l' => 'Title'], ['k' => 'text', 't' => 'textarea', 'l' => 'Text'], ['k' => 'items', 't' => 'list', 'l' => 'Numbers', 'tk' => 'label', 'max' => 6, 'f' => [['k' => 'value', 't' => 'text', 'l' => 'Value'], ['k' => 'suffix', 't' => 'text', 'l' => 'Suffix'], ['k' => 'label', 't' => 'text', 'l' => 'Label']], 'd' => ['value' => '', 'suffix' => '', 'label' => '']]]],
             'impact' => ['label' => 'Industry cards (each opens a pop up)', 'icon' => 'grid', 'fields' => array_merge($head, [['k' => 'items', 't' => 'list', 'l' => 'Cards', 'tk' => 'title', 'max' => 6, 'f' => [$icon, ['k' => 'title', 't' => 'text', 'l' => 'Title'], ['k' => 'text', 't' => 'textarea', 'l' => 'Short line on the card'], ['k' => 'image', 't' => 'media', 'l' => 'Pop up image'], ['k' => 'detail', 't' => 'textarea', 'l' => 'Pop up description']], 'd' => ['icon' => 'grid', 'title' => '', 'text' => '', 'image' => '', 'detail' => '']]])],
             'featured' => ['label' => 'Featured solutions', 'icon' => 'grid', 'fields' => array_merge($head, [['k' => 'products', 't' => 'products', 'l' => 'Products', 'h' => 'Leave empty to show products marked "Featured", then the newest.']])],
@@ -60,7 +61,7 @@ class Schemas
                 ['k' => 'bottom', 't' => 'list', 'l' => 'Bottom row', 'tk' => 'title', 'max' => 4, 'f' => [$icon, ['k' => 'title', 't' => 'text', 'l' => 'Title']], 'd' => ['icon' => 'layers', 'title' => '']],
             ])],
             'projects' => ['label' => 'Featured projects / other works', 'icon' => 'film', 'fields' => array_merge($head, [['k' => 'products', 't' => 'products', 'l' => 'Products or projects', 'h' => 'Leave empty to show items from the "Other Works" section.']])],
-            'clients' => ['label' => 'Clients', 'icon' => 'users', 'fields' => $head],
+            'clients' => ['label' => 'Clients (the logos are edited under Our Clients)', 'icon' => 'users', 'fields' => $head],
             'process' => ['label' => 'How we work', 'icon' => 'compass', 'fields' => array_merge($head, [['k' => 'items', 't' => 'list', 'l' => 'Steps (scrolls sideways)', 'tk' => 'title', 'max' => 10, 'f' => [['k' => 'image', 't' => 'media', 'l' => 'Photo'], ['k' => 'title', 't' => 'text', 'l' => 'Title'], ['k' => 'text', 't' => 'textarea', 'l' => 'Text']], 'd' => ['image' => '', 'title' => '', 'text' => '']]])],
             'articles' => ['label' => 'Articles', 'icon' => 'news', 'fields' => $head],
             'contact' => ['label' => 'Contact / inquiry', 'icon' => 'mail', 'fields' => array_merge($head, [['k' => 'button', 't' => 'text', 'l' => 'Button label']])],
@@ -68,13 +69,12 @@ class Schemas
         return [
             ['k' => 'hero', 't' => 'group', 'l' => 'Hero', 'f' => [
                 ['k' => 'eyebrow', 't' => 'text', 'l' => 'Eyebrow'],
-                ['k' => 'title', 't' => 'text', 'l' => 'Headline', 'h' => 'Wrap a word in {braces} to give it the gradient accent.'],
+                ['k' => 'title', 't' => 'text', 'l' => 'Headline', 'accent' => true],
                 ['k' => 'lede', 't' => 'textarea', 'l' => 'Description'],
                 ['k' => 'images', 't' => 'list', 'l' => 'Hero images (one is picked at random on every visit)', 'tk' => 'image', 'max' => 8, 'f' => [['k' => 'image', 't' => 'media', 'l' => 'Image']], 'd' => ['image' => ''], 'h' => 'Empty = the three Holomoc photos that ship with the site.'],
-                ['k' => 'image', 't' => 'media', 'l' => 'Single hero image', 'h' => 'Optional. When set (and the list above is empty), this one image is always used.'],
-                ['k' => 'video_url', 't' => 'url', 'l' => 'Hero video (MP4 / WebM URL)', 'h' => 'Optional. Plays muted behind the headline.'],
-                ['k' => 'cta_primary', 't' => 'group', 'l' => 'Primary button', 'f' => [['k' => 'label', 't' => 'text', 'l' => 'Label'], ['k' => 'href', 't' => 'url', 'l' => 'Link']]],
-                ['k' => 'cta_secondary', 't' => 'group', 'l' => 'Secondary button', 'f' => [['k' => 'label', 't' => 'text', 'l' => 'Label'], ['k' => 'href', 't' => 'url', 'l' => 'Link']]],
+                ['k' => 'video_url', 't' => 'url', 'pick' => 'video', 'l' => 'Hero video (MP4 / WebM URL)', 'h' => 'Optional. Plays muted behind the headline.'],
+                ['k' => 'cta_primary', 't' => 'group', 'l' => 'Primary button', 'f' => [['k' => 'label', 't' => 'text', 'l' => 'Label'], ['k' => 'href', 't' => 'url', 'l' => 'Link', 'pick' => 'file', 'h' => 'Paste a link, or choose a PDF or other file from the media library.']]],
+                ['k' => 'cta_secondary', 't' => 'group', 'l' => 'Secondary button', 'f' => [['k' => 'label', 't' => 'text', 'l' => 'Label'], ['k' => 'href', 't' => 'url', 'l' => 'Link', 'pick' => 'file', 'h' => 'Paste a link, or choose a PDF or other file from the media library.']]],
                 ['k' => 'chips', 't' => 'lines', 'l' => 'Small tags under the buttons', 'h' => 'One per line.'],
             ]],
             ['k' => 'blocks', 't' => 'blocks', 'l' => 'Homepage sections', 'on' => 'visible', 'fixed' => true, 'types' => $types, 'common' => []],
@@ -113,6 +113,8 @@ class Schemas
         return [
             $txt('title', 'Page title'),
             ['k' => 'lede', 't' => 'textarea', 'l' => 'Intro text'],
+            $txt('cta_title', 'Page closing call out: title'), ['k' => 'cta_text', 't' => 'textarea', 'l' => 'Page closing call out: text'],
+            $txt('end_title', 'Homepage "see the rest" card: title'), ['k' => 'end_text', 't' => 'textarea', 'l' => 'Homepage "see the rest" card: text'], $txt('end_button', 'Homepage "see the rest" card: button'),
             ['k' => 'items', 't' => 'list', 'l' => 'Projects (the first three show on the homepage)', 'tk' => 'title', 'max' => 40, 'f' => [
                 ['k' => 'image', 't' => 'media', 'l' => 'Photo'], $txt('tag', 'Type of work'), $txt('title', 'Title'), $txt('client', 'Client'),
                 ['k' => 'text', 't' => 'textarea', 'l' => 'Description'], ['k' => 'illustration', 't' => 'toggle', 'l' => 'The picture is an illustration, not a photo of this project'],
@@ -135,6 +137,23 @@ class Schemas
         ];
     }
 
+    public static function shop(): array
+    {
+        $txt = fn (string $k, string $l) => ['k' => $k, 't' => 'text', 'l' => $l];
+
+        return [
+            $txt('eyebrow', 'Small label above the headline'),
+            $txt('title', 'Headline'),
+            ['k' => 'lede', 't' => 'textarea', 'l' => 'Intro text'],
+            ['k' => 'image', 't' => 'media', 'l' => 'Picture under the intro', 'h' => 'Optional.'],
+            ['k' => 'video_url', 't' => 'url', 'l' => 'YouTube video link', 'h' => 'Optional. Paste a YouTube link and it is embedded under the intro.'],
+            ['k' => 'cards', 't' => 'list', 'l' => 'Cards (switch one off to hide it)', 'tk' => 'title', 'max' => 24, 'f' => [
+                ['k' => 'icon', 't' => 'icon', 'l' => 'Icon'], $txt('title', 'Title'), ['k' => 'text', 't' => 'textarea', 'l' => 'Text'],
+                ['k' => 'image', 't' => 'media', 'l' => 'Picture', 'h' => 'Optional. Replaces the icon.'], ['k' => 'visible', 't' => 'toggle', 'l' => 'Shown on the website'],
+            ], 'd' => ['icon' => 'grid', 'title' => '', 'text' => '', 'image' => '', 'visible' => true]],
+        ];
+    }
+
     public static function pages(): array
     {
         $txt = fn (string $k, string $l) => ['k' => $k, 't' => 'text', 'l' => $l];
@@ -142,7 +161,8 @@ class Schemas
         return [
             $txt('products_eyebrow', 'All products page: eyebrow'), $txt('products_title', 'All products page: headline'),
             ['k' => 'products_lede', 't' => 'textarea', 'l' => 'All products page: intro text'],
-            $txt('products_cta_title', 'All products page: call out title'), ['k' => 'products_cta_text', 't' => 'textarea', 'l' => 'All products page: call out text'],
+            $txt('products_cta_title', 'All products and category pages: call out title'), ['k' => 'products_cta_text', 't' => 'textarea', 'l' => 'All products and category pages: call out text'],
+            $txt('section_cta_title', 'Section pages: call out title'), ['k' => 'section_cta_text', 't' => 'textarea', 'l' => 'Section pages: call out text', 'h' => 'Write :name where the section name should appear.'],
             $txt('articles_eyebrow', 'Articles page: eyebrow'), $txt('articles_title', 'Articles page: headline'),
             ['k' => 'articles_lede', 't' => 'textarea', 'l' => 'Articles page: intro text'],
         ];

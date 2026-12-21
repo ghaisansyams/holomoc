@@ -4,7 +4,6 @@ namespace Database\Seeders;
 
 use App\Models\User;
 use App\Models\Format;
-use App\Models\Widget;
 use App\Models\Section;
 use App\Models\Setting;
 use App\Models\Category;
@@ -122,21 +121,5 @@ class DatabaseSeeder extends Seeder
 
         Category::insert($categories);
 
-        $widgets = [
-            [
-                'name' => 'Widget 1',
-            ],
-            [
-                'name' => 'Widget 2',
-            ],
-            [
-                'name' => 'Widget 3',
-            ],
-            [
-                'name' => 'Widget 4',
-            ],
-        ];
-
-        Widget::insert($widgets);
     }
 }

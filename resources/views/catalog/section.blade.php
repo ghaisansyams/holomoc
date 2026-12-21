@@ -43,5 +43,5 @@
     @endforeach
 </div>
 
-@include('catalog.partials.cta', ['title' => __('Not sure which one fits?'), 'text' => __('Describe the venue and the goal. We will recommend a combination from :name and beyond.', ['name' => $section->name])])
+@include('catalog.partials.cta', ['spaced' => true, 'title' => $cta['section_cta_title'] ?? __('Not sure which one fits?'), 'text' => isset($cta['section_cta_text']) ? str_replace(':name', $section->name, $cta['section_cta_text']) : __('Describe the venue and the goal. We will recommend a combination from :name and beyond.', ['name' => $section->name])])
 @endsection

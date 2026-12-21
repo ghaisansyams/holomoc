@@ -18,7 +18,7 @@
     @foreach ($article->articleVideos as $v)
         @php $vid = Cms::video($v->youtube_url); @endphp
         @if ($vid && $vid['kind'] === 'file')<video class="art-video" src="{{ $vid['src'] }}" controls preload="metadata"></video>
-        @elseif ($vid)<div class="art-video"><iframe src="{{ str_replace('autoplay=1', 'autoplay=0', $vid['src']) }}" title="Video" loading="lazy" allowfullscreen style="width:100%;height:100%;border:0"></iframe></div>@endif
+        @elseif ($vid)<div class="art-video"><iframe src="{{ str_replace('autoplay=1', 'autoplay=0', $vid['src']) }}" title="Video" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="width:100%;height:100%;border:0"></iframe></div>@endif
     @endforeach
 </article>
 @if ($more->isNotEmpty())

@@ -12,6 +12,16 @@ class Nav
 {
     public const PAGES = ['about' => 'About Us', 'articles' => 'Articles', 'digital-products' => 'Digital Products', 'equipments' => 'Equipment', 'games' => 'Games', 'clients' => 'Our Clients', 'inquiry' => 'Get In Touch', 'login' => 'Login', 'index' => 'Home'];
 
+    /** The older per page switches on the Setting row still decide whether these pages exist. */
+    public static function flagOff(string $ref): bool
+    {
+        $col = ['articles' => 'show_articles', 'games' => 'show_games', 'equipments' => 'show_equipments', 'digital-products' => 'show_digital_products'][$ref] ?? null;
+        if (!$col) return false;
+        $setting = \App\Models\Setting::first();
+
+        return $setting && isset($setting->$col) && !$setting->$col;
+    }
+
     public static function build(): array
     {
         $path = trim(request()->path(), '/');
@@ -26,6 +36,7 @@ class Nav
         $nodes = [];
         foreach ($items as $item) {
             if (!($item['visible'] ?? true)) continue;
+            if (($item['type'] ?? '') === 'page' && self::flagOff($item['ref'] ?? '')) continue;
             foreach (self::expand($item, ($item['type'] ?? '') === 'sections' ? $others : $sections) as $n) $nodes[] = $n;
         }
 

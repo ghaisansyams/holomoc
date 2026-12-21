@@ -9,10 +9,7 @@ use App\Models\Section;
 use App\Models\Service;
 use App\Models\Setting;
 use App\Models\Category;
-use App\Models\GameRent;
-use App\Models\GameOrder;
 use App\Models\DigitalProduct;
-use App\Models\DigitalProductOrder;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Routing\UrlGenerator;
@@ -53,11 +50,7 @@ class AppServiceProvider extends ServiceProvider
             $currentCategory = request()->route('category');
 
             $isAdmin = request()->is('admin*');
-
-            $gameOrderCount = $isAdmin ? GameOrder::where('order_status', 0)->where('status', 1)->count() : 0;
-            $gameRentCount = $isAdmin ? GameRent::where('order_status', 0)->where('status', 1)->count() : 0;
-            $digitalProductOrderCount = $isAdmin ? DigitalProductOrder::where('order_status', 0)->where('status', 1)->count() : 0;
-            $inquiryCount = $isAdmin ? Inquiry::where('status', 1)->count() : 0;
+            $inquiryCount = $isAdmin ? Inquiry::unread()->count() : 0;
 
             $keywords = Cache::remember('meta_keywords', 600, function () {
                 return collect()
@@ -79,9 +72,6 @@ class AppServiceProvider extends ServiceProvider
                 'setting' => $setting,
                 'currentSection' => $currentSection,
                 'currentCategory' => $currentCategory,
-                'gameOrderCount' => $gameOrderCount,
-                'gameRentCount' => $gameRentCount,
-                'digitalProductOrderCount' => $digitalProductOrderCount,
                 'inquiryCount' => $inquiryCount,
                 'metaKeywords' => $keywords,
             ]);

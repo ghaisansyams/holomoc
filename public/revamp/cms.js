@@ -18,7 +18,7 @@
       var src = v.getAttribute('data-video'), slot = vm.querySelector('.slot');
       slot.innerHTML = v.getAttribute('data-kind') === 'file'
         ? '<video controls autoplay playsinline></video>'
-        : '<iframe allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Video"></iframe>';
+        : '<iframe allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="Video"></iframe>';
       slot.firstChild.src = src;
       vm.showModal();
       return;

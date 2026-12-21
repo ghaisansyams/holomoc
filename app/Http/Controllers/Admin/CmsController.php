@@ -23,6 +23,9 @@ class CmsController extends Controller
         'portfolio' => ['Portfolio', 'Projects on the Portfolio page; the first three also show on the homepage.', '/portfolio'],
         'clients' => ['Our Clients', 'Headline, key numbers, client logos (also on the homepage) and the closing call out.', '/clients'],
         'pages' => ['Catalog pages', 'Headlines and intro text of the All products and Articles pages.', '/all-products'],
+        'games' => ['Games page', 'Headline, intro, picture, YouTube video and the game cards.', '/games'],
+        'equipments' => ['Equipment page', 'Headline, intro, picture, YouTube video and the equipment cards.', '/equipments'],
+        'digital-products' => ['Digital Products page', 'Headline, intro, picture, YouTube video and the digital product cards.', '/digital-products'],
         'contact' => ['Contact page', 'Headline, intro and "what happens next" steps of the Get In Touch page.', '/inquiry'],
     ];
 

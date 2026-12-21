@@ -35,6 +35,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('cms/{key}/discard', ['App\Http\Controllers\Admin\CmsController', 'discard'])->name('cms.discard');
         Route::post('cms/{key}/unpublish', ['App\Http\Controllers\Admin\CmsController', 'unpublish'])->name('cms.unpublish');
 
+        Route::post('menu/toggle', ['App\Http\Controllers\Admin\MenuController', 'toggle'])->name('menu.toggle');
         Route::get('translations', ['App\Http\Controllers\Admin\TranslationController', 'index'])->name('translations.index');
         Route::patch('translations/{type}/{id}', ['App\Http\Controllers\Admin\TranslationController', 'update'])->whereNumber('id')->name('translations.update');
         Route::get('media', ['App\Http\Controllers\Admin\MediaController', 'index'])->name('media.index');
@@ -46,6 +47,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('media/{media}/replace', ['App\Http\Controllers\Admin\MediaController', 'replace'])->name('media.replace');
         Route::delete('media/{media}', ['App\Http\Controllers\Admin\MediaController', 'destroy'])->name('media.destroy');
 
+        Route::get('page-header/{type}/{id}', ['App\Http\Controllers\Admin\PageHeaderController', 'edit'])->whereNumber('id')->name('header.edit');
+        Route::post('page-header/{type}/{id}', ['App\Http\Controllers\Admin\PageHeaderController', 'update'])->whereNumber('id')->name('header.update');
         Route::get('product/{product}/microsite', ['App\Http\Controllers\Admin\MicrositeController', 'edit'])->whereNumber('product')->name('product.microsite');
         Route::post('product/{product}/microsite/save', ['App\Http\Controllers\Admin\MicrositeController', 'saveDraft'])->whereNumber('product')->name('product.microsite.save');
         Route::post('product/{product}/microsite/publish', ['App\Http\Controllers\Admin\MicrositeController', 'publish'])->whereNumber('product')->name('product.microsite.publish');
@@ -57,14 +60,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('article/{article}/publish', ['App\Http\Controllers\Admin\ArticleController', 'publish'])->name('article.publish');
         Route::resource('user', 'App\Http\Controllers\Admin\UserController');
         Route::post('user/verify/{id}', ['App\Http\Controllers\Admin\UserController', 'verify'])->name('user.verify');
-        Route::resource('widget', 'App\Http\Controllers\Admin\WidgetController');
         Route::resource('digital-product', 'App\Http\Controllers\Admin\DigitalProductController');
-        Route::resource('digital-product-order', 'App\Http\Controllers\Admin\DigitalProductOrderController');
-        Route::post('digital-product-order/{id}/approve', ['App\Http\Controllers\Admin\DigitalProductOrderController', 'approve'])->name('digital-product-order.approve');
-        Route::resource('game-order', 'App\Http\Controllers\Admin\GameOrderController');
-        Route::post('game-order/{id}/approve', ['App\Http\Controllers\Admin\GameOrderController', 'approve'])->name('game-order.approve');
-        Route::resource('game-rent', 'App\Http\Controllers\Admin\GameRentController');
-        Route::post('game-rent/{id}/approve', ['App\Http\Controllers\Admin\GameRentController', 'approve'])->name('game-rent.approve');
         Route::get('section/order-list', ['App\Http\Controllers\Admin\SectionController', 'orderList'])->name('section.order-list');
         Route::post('section/reorder', ['App\Http\Controllers\Admin\SectionController', 'reorder'])->name('section.reorder');
         Route::resource('section', 'App\Http\Controllers\Admin\SectionController');
@@ -75,9 +71,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('equipment', 'App\Http\Controllers\Admin\EquipmentController');
         Route::resource('inquiry', 'App\Http\Controllers\Admin\InquiryController');
         Route::post('inquiry/verify/{id}', ['App\Http\Controllers\Admin\InquiryController', 'verify'])->name('inquiry.verify');
-        Route::resource('service', 'App\Http\Controllers\Admin\ServiceController');
-        Route::resource('partnership', 'App\Http\Controllers\Admin\PartnershipController');
-        Route::resource('setting', 'App\Http\Controllers\Admin\SettingController');
+        Route::resource('setting', 'App\Http\Controllers\Admin\SettingController')->only(['index', 'update']);
     });
 });
 
@@ -86,33 +80,15 @@ Route::middleware(['auth', 'disableBack', 'user'])->group(function () {
     Route::post('profile-post', ['App\Http\Controllers\ProfileController', 'profilePost'])->name('profile-post');
     Route::get('logout', ['App\Http\Controllers\AuthController', 'logout'])->name('logout');
 
-    Route::get('/digital-product-checkout', ['App\Http\Controllers\DigitalProductController', 'digitalProductCheckout'])->name('digital-product-checkout');
-    Route::post('/digital-product-checkout-post', ['App\Http\Controllers\DigitalProductController', 'digitalProductCheckoutPost'])->name('digital-product-checkout-post');
-    Route::get('/history/digital-product-order', ['App\Http\Controllers\DigitalProductController', 'digitalProductOrderHistory'])->name('digital-product-order-history');
-    Route::get('/history/digital-product-order/{orderNumber}', ['App\Http\Controllers\DigitalProductController', 'digitalProductOrderDetail'])->name('digital-product-order-detail')->where('orderNumber', 'DP-[0-9]+-[A-Z0-9]+');;
-    Route::delete('/history/digital-product-order/{id}', ['App\Http\Controllers\DigitalProductController', 'digitalProductOrderDestroy'])->name('digital-product-order-destroy');
 
-    Route::get('/game-checkout', ['App\Http\Controllers\GameController', 'gameCheckout'])->name('game-checkout');
-    Route::post('/game-checkout-post', ['App\Http\Controllers\GameController', 'gameCheckoutPost'])->name('game-checkout-post');
-    Route::get('/history/game-order', ['App\Http\Controllers\GameController', 'gameOrderHistory'])->name('game-order-history');
-    Route::get('/history/game-order/{orderNumber}', ['App\Http\Controllers\GameController', 'gameOrderDetail'])->name('game-order-detail')->where('orderNumber', 'G-[0-9]+-[A-Z0-9]+');;
-    Route::delete('/history/game-order/{id}', ['App\Http\Controllers\GameController', 'gameOrderDestroy'])->name('game-order-destroy');
 
-    Route::get('/game-rent', ['App\Http\Controllers\GameController', 'gameRent'])->name('game-rent');
-    Route::post('/game-rent-post', ['App\Http\Controllers\GameController', 'gameRentPost'])->name('game-rent-post');
-    Route::get('/history/game-rent', ['App\Http\Controllers\GameController', 'gameRentHistory'])->name('game-rent-history');
-    Route::get('/history/game-rent/{orderNumber}', ['App\Http\Controllers\GameController', 'gameRentDetail'])->name('game-rent-detail')->where('orderNumber', 'G-[0-9]+-[A-Z0-9]+');;
-    Route::delete('/history/game-rent/{id}', ['App\Http\Controllers\GameController', 'gameRentDestroy'])->name('game-rent-destroy');
 });
 
 Route::get('/digital-products', ['App\Http\Controllers\DigitalProductController', 'digitalProducts'])->name('digital-products');
-Route::get('/digital-product/{slug}', ['App\Http\Controllers\DigitalProductController', 'digitalProductDetail'])->name('digital-product-detail');
 
 Route::get('/games', ['App\Http\Controllers\GameController', 'games'])->name('games');
-Route::get('/game/{slug}', ['App\Http\Controllers\GameController', 'gameDetail'])->name('game-detail');
 
 Route::get('/equipments', ['App\Http\Controllers\EquipmentController', 'equipments'])->name('equipments');
-Route::get('/equipment/{slug}', ['App\Http\Controllers\EquipmentController', 'equipmentDetail'])->name('equipment-detail');
 
 Route::get('/all-products', ['App\Http\Controllers\CatalogController', 'allProducts'])->name('all-products');
 Route::get('/portfolio', ['App\Http\Controllers\CatalogController', 'portfolio'])->name('portfolio');
