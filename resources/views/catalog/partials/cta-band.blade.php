@@ -1,15 +1,16 @@
 @php
-    use App\Support\Icon;
+    use App\Support\Icon; use App\Support\Cms;
     $mail = trim($contact->email ?? '');
+    $f = $brand['footer'] ?? [];
+    $quoteLabel = $button ?? ($f['quote_button'] ?? '') ?: 'Request a quote';
+    $mailLabel = ($f['email_button'] ?? '') ?: 'Email us';
 @endphp
-<div class="band rv">
-    <div class="band-copy">
-        @if (!empty($eyebrow))<span class="eyebrow">{{ $eyebrow }}</span>@endif
-        <h2 class="h-2">{{ $title }}</h2>
-        @if (!empty($text))<p class="lede">{{ $text }}</p>@endif
+<div class="closer-cta rv">
+    @if (!empty($eyebrow))<span class="eyebrow">{{ $eyebrow }}</span>@endif
+    <h2 class="closer-h">{{ Cms::accentTitle($title) }}</h2>
+    @if (!empty($text))<p class="closer-t">{{ $text }}</p>@endif
+    <div class="closer-btns">
+        <a class="btn btn-p" href="{{ $href ?? route('inquiry') }}">{{ __($quoteLabel) }}</a>
+        @if ($mail !== '')<a class="btn btn-g" href="mailto:{{ $mail }}">{{ __($mailLabel) }}<span class="closer-mail">{{ $mail }}</span></a>@endif
     </div>
-    <ul class="band-ways">
-        <li><a class="way way-p" href="{{ $href ?? route('inquiry') }}"><span class="wi">{{ Icon::svg('mail', 20) }}</span><span class="wt"><b>{{ __($button ?? 'Request a quote') }}</b><small>{{ __('Send the brief, we reply with a concept and a rough budget.') }}</small></span>{{ Icon::svg('arrow', 18) }}</a></li>
-        @if ($mail !== '')<li><a class="way" href="mailto:{{ $mail }}"><span class="wi">{{ Icon::svg('mail', 20) }}</span><span class="wt"><b>{{ __('Email us') }}</b><small>{{ $mail }}</small></span>{{ Icon::svg('arrow', 18) }}</a></li>@endif
-    </ul>
 </div>

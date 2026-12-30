@@ -187,7 +187,16 @@ class Schemas
             ['k' => 'accent', 't' => 'color', 'l' => 'Brand accent colour', 'h' => 'Buttons, links, highlights. Products and sections can override it.'],
             ['k' => 'font_display', 't' => 'select', 'l' => 'Headline font', 'o' => self::FONTS_DISPLAY],
             ['k' => 'font_body', 't' => 'select', 'l' => 'Body font', 'o' => self::FONTS_BODY],
-            ['k' => 'footer', 't' => 'group', 'l' => 'Footer', 'f' => [['k' => 'blurb', 't' => 'textarea', 'l' => 'Footer text'], ['k' => 'note', 't' => 'text', 'l' => 'Small print']]],
+            ['k' => 'footer', 't' => 'group', 'l' => 'Closing banner and footer', 'f' => [
+                ['k' => 'image', 't' => 'media', 'l' => 'Banner photo', 'h' => 'Sits behind the banner and the footer at the bottom of every page. Empty = the Holomoc mezzanine photo.'],
+                ['k' => 'cta_eyebrow', 't' => 'text', 'l' => 'Banner small label'],
+                ['k' => 'cta_title', 't' => 'text', 'l' => 'Banner title', 'accent' => true, 'h' => 'Pages that have their own call out text (products, categories, portfolio) show that instead.'],
+                ['k' => 'cta_text', 't' => 'textarea', 'l' => 'Banner text'],
+                ['k' => 'quote_button', 't' => 'text', 'l' => 'Quote button label'],
+                ['k' => 'email_button', 't' => 'text', 'l' => 'Email button label'],
+                ['k' => 'blurb', 't' => 'textarea', 'l' => 'Footer text'],
+                ['k' => 'note', 't' => 'text', 'l' => 'Small print'],
+            ]],
             ['k' => 'socials', 't' => 'list', 'l' => 'Social media links', 'tk' => 'name', 'max' => 10, 'f' => [['k' => 'name', 't' => 'text', 'l' => 'Name (e.g. Instagram)'], ['k' => 'url', 't' => 'url', 'l' => 'URL']], 'd' => ['name' => '', 'url' => 'https://']],
             ['k' => 'seo', 't' => 'group', 'l' => 'SEO defaults', 'f' => [['k' => 'title_suffix', 't' => 'text', 'l' => 'Title suffix', 'h' => 'Added after every page title.'], ['k' => 'description', 't' => 'textarea', 'l' => 'Default meta description'], ['k' => 'og_image', 't' => 'media', 'l' => 'Default share image']]],
         ];

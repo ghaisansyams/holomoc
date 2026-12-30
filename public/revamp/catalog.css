@@ -296,25 +296,22 @@ button.chip:hover { color: var(--text); border-color: var(--muted); }
 .proc h4 { margin: 32px 0 8px; font-size: 1.1rem; }
 .proc p { font-size: 14px; color: var(--muted); line-height: 1.5; }
 
-/* cta band: solid copy panel on the left, three ways to reach us on the right */
-.band { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); border-radius: var(--r-l); overflow: hidden; background: var(--surface); border: 1px solid var(--line); }
-.band-copy { background: var(--ember); color: var(--on-acc, var(--ink)); padding: clamp(28px, 4.5vw, 56px); display: flex; flex-direction: column; justify-content: center; gap: 14px; }
-.band-copy .eyebrow { color: inherit; opacity: .8; }
-.band-copy .h-2 { max-width: 16ch; color: inherit; }
-.band-copy .lede { color: inherit; opacity: .85; font-size: clamp(1rem, 1.3vw, 1.1rem); }
-.band-ways { list-style: none; margin: 0; padding: clamp(16px, 2.5vw, 28px); display: grid; gap: 12px; align-content: center; }
-.way { display: flex; align-items: center; gap: 16px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--bg); transition: border-color .2s, transform .2s, background .2s; }
-.way:hover { border-color: var(--ember); transform: translateX(4px); }
-.way .wi { width: 44px; height: 44px; flex: none; border-radius: 12px; display: grid; place-items: center; background: var(--surface2); color: var(--accent-text); }
-.way .wt { flex: 1; min-width: 0; display: grid; gap: 2px; }
-.way .wt b { font: 600 15px var(--font-display); }
-.way .wt small { color: var(--muted); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.way > .ico { color: var(--faint); flex: none; transition: color .2s, transform .2s; }
-.way:hover > .ico { color: var(--accent-text); transform: translateX(3px); }
-.way-p { border-color: var(--ember); }
-.way-p .wt small { white-space: normal; }
-.way-p .wi { background: var(--ember); color: var(--on-acc, var(--ink)); }
-@media (max-width: 860px) { .band { grid-template-columns: 1fr; } .band-copy .h-2 { max-width: none; } }
+/* closing banner + footer: one photo that fades from the page into the footer */
+.closer { position: relative; isolation: isolate; margin-top: clamp(48px, 7vw, 96px); background: #0a0a0f; }
+.closer::before { content: ""; position: absolute; inset: 0; z-index: -2; background: var(--closer-img) center 35% / cover no-repeat; }
+.closer::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, var(--bg) 0, rgba(10, 10, 15, .84) 16%, rgba(10, 10, 15, .6) 38%, rgba(10, 10, 15, .88) 70%, #0a0a0f 100%); }
+.closer-in { color: var(--text); }
+.closer-sec { padding-block: clamp(116px, 12vw, 160px) clamp(40px, 5vw, 72px); text-align: center; }
+.closer-cta { max-width: 880px; margin-inline: auto; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.closer-cta .eyebrow { color: var(--accent-text); }
+.closer-h { margin: 0; font: 700 clamp(2.2rem, 5.4vw, 4.3rem)/1.04 var(--font-display); letter-spacing: -.035em; color: var(--text); }
+.closer-t { margin: 0; max-width: 620px; font-size: clamp(1.05rem, 1.6vw, 1.25rem); line-height: 1.55; color: #cfd5e3; }
+.closer-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 14px; }
+.closer .btn-g { background: rgba(255, 255, 255, .05); color: var(--text); }
+.closer .btn-g:hover { background: rgba(255, 255, 255, .1); }
+.closer-mail { margin-left: 10px; font-weight: 400; color: var(--muted); }
+.closer .foot { border-top: 0; margin-top: 0; padding-top: 28px; }
+@media (max-width: 560px) { .closer-mail { display: none; } .closer-btns .btn { flex: 1 1 100%; justify-content: center; } }
 
 /* footer */
 .foot { border-top: 1px solid var(--line); padding-block: 48px 36px; margin-top: clamp(40px, 6vw, 80px); }
@@ -705,3 +702,5 @@ dialog.impact::backdrop { background: rgba(5, 5, 9, .66); backdrop-filter: blur(
 .shop-c .btn { margin-top: auto; }
 @media (max-width: 1000px) { .shop .g3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .shop .g3 { grid-template-columns: minmax(0, 1fr); } }
+.closer .only-light { display: none !important; }
+.closer .only-dark { display: block !important; }

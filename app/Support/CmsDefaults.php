@@ -279,6 +279,12 @@ class CmsDefaults
             'footer' => [
                 'blurb' => __(':tagline. Immersive media, interactive experiences and digital visualization since :year.', ['tagline' => __(config('holomoc.tagline')), 'year' => config('holomoc.founded')]),
                 'note' => '',
+                'image' => '',
+                'cta_eyebrow' => __('Get in touch'),
+                'cta_title' => __('Tell us about {your space}'),
+                'cta_text' => __('Share the venue, the audience and the date. We reply with a concept and a rough budget.'),
+                'quote_button' => __('Request a quote'),
+                'email_button' => __('Email us'),
             ],
             'socials' => [
                 ['name' => 'Instagram', 'url' => 'https://www.instagram.com/holomoc/'],

@@ -347,9 +347,9 @@
 @break
 
 @case('contact')
-<section class="sec" style="padding-top:0"><div class="wrap">
+@push('closing')
     @include('catalog.partials.cta-band', ['eyebrow' => $b['eyebrow'] ?? '', 'title' => $b['title'], 'text' => $b['text'] ?? '', 'button' => $b['button'] ?: null])
-</div></section>
+@endpush
 @break
 
 @endswitch

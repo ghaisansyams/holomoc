@@ -201,6 +201,18 @@
             @yield('content')
         </main>
 
+        @php
+            $closing = trim($__env->yieldPushContent('closing'));
+            $bf = $brand['footer'] ?? [];
+            $closerImg = Cms::img($bf['image'] ?? '', asset('revamp/hero/hero-mezzanine.jpg'));
+        @endphp
+        <div class="closer" style="--closer-img:url('{{ $closerImg }}')">
+        <div class="closer-in" data-theme="dark">
+        @if ($closing !== '')
+            <section class="closer-sec"><div class="wrap">{!! $closing !!}</div></section>
+        @elseif ($pageType !== 'contact')
+            <section class="closer-sec"><div class="wrap">@include('catalog.partials.cta-band', ['eyebrow' => $bf['cta_eyebrow'] ?? '', 'title' => ($bf['cta_title'] ?? '') ?: __('Tell us about {your space}'), 'text' => $bf['cta_text'] ?? ''])</div></section>
+        @endif
         <footer class="foot">
             <div class="wrap">
                 @php
@@ -252,6 +264,8 @@
                 <div class="foot-b"><span>&copy; {{ date('Y') }} Holomoc. {{ __('All rights reserved.') }}</span><span>{{ $brand['footer']['note'] ?? '' }}</span></div>
             </div>
         </footer>
+        </div>
+        </div>
     </div>
 </div>
 

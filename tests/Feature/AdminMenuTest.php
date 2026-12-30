@@ -175,6 +175,18 @@ class AdminMenuTest extends TestCase
         $this->put('/admin/setting/' . $s->id, ['email' => 'bad', 'phone_number' => '', 'address' => ''])->assertSessionHasErrors(['email', 'phone_number', 'address']);
     }
 
+    public function test_every_page_ends_with_the_closing_banner_and_footer(): void
+    {
+        $home = $this->get('/')->assertOk()->getContent();
+        $this->assertStringContainsString('closer-btns', $home);
+        $this->assertStringContainsString(route('inquiry'), $home);
+        $this->assertStringContainsString('mailto:hi@example.com', $home);
+        $this->assertLessThan(strpos($home, '<footer'), strpos($home, 'closer-cta'));
+
+        $this->get('/portfolio')->assertOk()->assertSee('closer-btns', false);
+        $this->get('/inquiry')->assertOk()->assertDontSee('closer-cta', false)->assertSee('class="foot"', false);
+    }
+
     public function test_section_and_category_headers_are_edited_in_the_sidebar(): void
     {
         $p = $this->product();
