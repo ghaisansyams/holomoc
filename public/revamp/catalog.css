@@ -310,7 +310,7 @@ button.chip:hover { color: var(--text); border-color: var(--muted); }
 .closer .btn-g { background: rgba(255, 255, 255, .05); color: var(--text); }
 .closer .btn-g:hover { background: rgba(255, 255, 255, .1); }
 .closer-mail { margin-left: 10px; font-weight: 400; color: var(--muted); }
-.closer .foot { border-top: 0; margin-top: 0; padding-top: 28px; }
+.closer .foot { border-top: 0; margin-top: 0; padding-top: 72px; background: linear-gradient(180deg, rgba(10, 10, 15, 0) 0, rgba(10, 10, 15, .9) 96px, #0a0a0f 200px); }
 @media (max-width: 560px) { .closer-mail { display: none; } .closer-btns .btn { flex: 1 1 100%; justify-content: center; } }
 
 /* footer */
